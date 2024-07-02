@@ -136,7 +136,7 @@ cmake ..
 make
 ```
 
-This will create a `libcpp_clustering.a` file in the `build/` firectory
+This will create a `libcpp_clustering.a` file in the `build/` directory
 
 ### 2) To run the benchmarks
 
