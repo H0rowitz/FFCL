@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="426" viewBox="0 0 840 426" role="img" aria-label="FFCL header only four layer C++17 architecture and six stage HDBSCAN pipeline">
+  <style>
+    text { dominant-baseline: alphabetic; }
+  </style>
+  <rect x="0.00" y="0.00" width="840.00" height="426.00" fill="#f3f2ed" />
+  <rect x="0.00" y="3.00" width="840.00" height="55.00" fill="#eae8e0" />
+  <rect x="0.00" y="0.00" width="840.00" height="3.00" fill="#191919" />
+  <line x1="0.00" y1="58.00" x2="840.00" y2="58.00" stroke="#191919" stroke-width="1.25" />
+  <text x="20.00" y="22.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#c94a1c" letter-spacing="1.00">FIG 01 | SYSTEM ARCHITECTURE</text>
+  <text x="20.00" y="45.00" font-family="&quot;Archivo&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="16.5" font-weight="800" fill="#191919" letter-spacing="-0.20">FFCL Four Layer Architecture &amp; HDBSCAN Execution Pipeline</text>
+  <text x="820.00" y="22.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.0" font-weight="600" fill="#4f4e48" text-anchor="end" letter-spacing="0.50">C++17 HEADER ONLY | OPENMP | ZERO COPY</text>
+  <text x="820.00" y="42.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.0" font-weight="500" fill="#6a6860" text-anchor="end" letter-spacing="0.40">SHEET 01 OF 05 | 3D LIDAR REFERENCE</text>
+  <line x1="0.00" y1="402.00" x2="840.00" y2="402.00" stroke="#ada99d" stroke-width="1.00" />
+  <text x="20.00" y="417.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500" fill="#6a6860">KITTI voxel 15cm (19 401 pts, 6t p50 on M3 Pro): build 0.8 ms · MST 9.0 ms (88%) · full HDBSCAN 10.2 ms</text>
+  <text x="820.00" y="417.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="600" fill="#4f4e48" text-anchor="end">SOURCE: robotics snapshot</text>
+  <line x1="506.00" y1="68.00" x2="506.00" y2="392.00" stroke="#ada99d" stroke-width="1.00" stroke-dasharray="3 2" />
+  <text x="20.00" y="81.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#b53e13" letter-spacing="0.80">A | FOUR LAYER TEMPLATE STACK</text>
+  <line x1="20.00" y1="87.00" x2="490.00" y2="87.00" stroke="#191919" stroke-width="1.00" />
+  <line x1="17.00" y1="90.00" x2="23.00" y2="84.00" stroke="#c94a1c" stroke-width="1.60" />
+  <line x1="487.00" y1="90.00" x2="493.00" y2="84.00" stroke="#c94a1c" stroke-width="1.60" />
+  <rect x="20.00" y="99.00" width="36.00" height="282.00" fill="#f4e6df" stroke="#c94a1c" stroke-width="1.50" />
+  <text x="41.00" y="240.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" font-weight="700" fill="#b53e13" text-anchor="middle" letter-spacing="0.40" transform="rotate(-90.0 41.00 240.00)">ZERO COPY BOUNDARY · float* | Eigen | std::vector</text>
+  <line x1="56.00" y1="127.00" x2="74.00" y2="127.00" stroke="#c94a1c" stroke-width="1.00" stroke-dasharray="3 2" />
+  <line x1="53.40" y1="129.60" x2="58.60" y2="124.40" stroke="#c94a1c" stroke-width="1.60" />
+  <rect x="74.00" y="99.00" width="416.00" height="56.00" fill="#f4e6df" stroke="#c94a1c" stroke-width="1.75" />
+  <rect x="74.75" y="99.75" width="414.50" height="19.50" fill="#eae8e0" />
+  <line x1="74.00" y1="119.50" x2="490.00" y2="119.50" stroke="#c94a1c" stroke-width="0.90" />
+  <text x="82.00" y="113.20" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.0" font-weight="700" fill="#b53e13">L4</text>
+  <text x="103.00" y="113.50" font-family="&quot;Archivo&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#191919">ffcl</text>
+  <text x="482.00" y="113.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="700" fill="#b53e13" text-anchor="end" letter-spacing="0.50">CLUSTERING &amp; MST ALGORITHMS</text>
+  <text x="84.00" y="134.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="600" fill="#191919">DBSCAN · GridDBSCAN · HDBSCAN · BoruvkasAlgorithm</text>
+  <text x="84.00" y="147.50" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" font-weight="500" fill="#4f4e48">KMeans (Hamerly / Lloyd / KMeans++) · KMedoids (FasterPAM)</text>
+  <line x1="262.00" y1="174.00" x2="262.00" y2="159.00" stroke="#c94a1c" stroke-width="1.50" />
+  <polygon points="262.00,155.00 257.80,161.50 266.20,161.50" fill="#c94a1c" />
+  <text x="272.00" y="167.50" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="600" fill="#4f4e48">queries &amp; neighbor buffers</text>
+  <line x1="56.00" y1="202.00" x2="74.00" y2="202.00" stroke="#c94a1c" stroke-width="1.00" stroke-dasharray="3 2" />
+  <line x1="53.40" y1="204.60" x2="58.60" y2="199.40" stroke="#c94a1c" stroke-width="1.60" />
+  <rect x="74.00" y="174.00" width="416.00" height="56.00" fill="#faf9f5" stroke="#191919" stroke-width="1.50" />
+  <rect x="74.75" y="174.75" width="414.50" height="19.50" fill="#eae8e0" />
+  <line x1="74.00" y1="194.50" x2="490.00" y2="194.50" stroke="#191919" stroke-width="0.90" />
+  <text x="82.00" y="188.20" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.0" font-weight="700" fill="#b53e13">L3</text>
+  <text x="103.00" y="188.50" font-family="&quot;Archivo&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#191919">ffcl::search</text>
+  <text x="482.00" y="188.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="700" fill="#4f4e48" text-anchor="end" letter-spacing="0.50">TRAVERSAL &amp; QUERY ENGINE</text>
+  <text x="84.00" y="209.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="600" fill="#191919">Searcher · TreeTraverser (single &amp; dual tree pruning)</text>
+  <text x="84.00" y="222.50" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" font-weight="500" fill="#4f4e48">StaticBuffer (Unsorted · WithMemory · WithUnionFind) · EdgesBuffer</text>
+  <line x1="262.00" y1="249.00" x2="262.00" y2="234.00" stroke="#191919" stroke-width="1.50" />
+  <polygon points="262.00,230.00 257.80,236.50 266.20,236.50" fill="#191919" />
+  <text x="272.00" y="242.50" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="600" fill="#4f4e48">bounds, tree views &amp; MST helpers</text>
+  <line x1="56.00" y1="277.00" x2="74.00" y2="277.00" stroke="#c94a1c" stroke-width="1.00" stroke-dasharray="3 2" />
+  <line x1="53.40" y1="279.60" x2="58.60" y2="274.40" stroke="#c94a1c" stroke-width="1.60" />
+  <rect x="74.00" y="249.00" width="416.00" height="56.00" fill="#faf9f5" stroke="#191919" stroke-width="1.50" />
+  <rect x="74.75" y="249.75" width="414.50" height="19.50" fill="#eae8e0" />
+  <line x1="74.00" y1="269.50" x2="490.00" y2="269.50" stroke="#191919" stroke-width="0.90" />
+  <text x="82.00" y="263.20" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.0" font-weight="700" fill="#b53e13">L2</text>
+  <text x="103.00" y="263.50" font-family="&quot;Archivo&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#191919">ffcl::datastruct</text>
+  <text x="482.00" y="263.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="700" fill="#4f4e48" text-anchor="end" letter-spacing="0.50">SPATIAL &amp; GRAPH STRUCTURES</text>
+  <text x="84.00" y="284.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="600" fill="#191919">KDTree + axis / split policies · AABB · Ball · SparseGrid</text>
+  <text x="84.00" y="297.50" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" font-weight="500" fill="#4f4e48">SingleLinkageClusterTree · CondensedClusterTree · UnionFind</text>
+  <line x1="262.00" y1="324.00" x2="262.00" y2="309.00" stroke="#191919" stroke-width="1.50" />
+  <polygon points="262.00,305.00 257.80,311.50 266.20,311.50" fill="#191919" />
+  <text x="272.00" y="317.50" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="600" fill="#4f4e48">metrics, math &amp; OpenMP</text>
+  <line x1="56.00" y1="352.00" x2="74.00" y2="352.00" stroke="#c94a1c" stroke-width="1.00" stroke-dasharray="3 2" />
+  <line x1="53.40" y1="354.60" x2="58.60" y2="349.40" stroke="#c94a1c" stroke-width="1.60" />
+  <rect x="74.00" y="324.00" width="416.00" height="56.00" fill="#faf9f5" stroke="#191919" stroke-width="1.50" />
+  <rect x="74.75" y="324.75" width="414.50" height="19.50" fill="#eae8e0" />
+  <line x1="74.00" y1="344.50" x2="490.00" y2="344.50" stroke="#191919" stroke-width="0.90" />
+  <text x="82.00" y="338.20" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.0" font-weight="700" fill="#b53e13">L1</text>
+  <text x="103.00" y="338.50" font-family="&quot;Archivo&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#191919">ffcl::common</text>
+  <text x="482.00" y="338.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="700" fill="#4f4e48" text-anchor="end" letter-spacing="0.50">CORE FOUNDATION</text>
+  <text x="84.00" y="359.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="600" fill="#191919">IteratorRange · Distances · Linear algebra · Statistics</text>
+  <text x="84.00" y="372.50" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" font-weight="500" fill="#4f4e48">Parallel (OpenMP) · Timer · NthNearest · Random sampling</text>
+  <line x1="20.00" y1="390.00" x2="490.00" y2="390.00" stroke="#191919" stroke-width="1.50" />
+  <polygon points="38.00,390.00 33.20,396.96 42.80,396.96" fill="#f3f2ed" stroke="#191919" stroke-width="1.35" />
+  <text x="524.00" y="81.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#b53e13" letter-spacing="0.60">B | HDBSCAN PIPELINE (KITTI 19.4k · 6t)</text>
+  <line x1="524.00" y1="87.00" x2="820.00" y2="87.00" stroke="#191919" stroke-width="1.00" />
+  <line x1="521.00" y1="90.00" x2="527.00" y2="84.00" stroke="#c94a1c" stroke-width="1.60" />
+  <line x1="817.00" y1="90.00" x2="823.00" y2="84.00" stroke="#c94a1c" stroke-width="1.60" />
+  <rect x="524.00" y="99.00" width="200.00" height="35.00" fill="#eae8e0" stroke="#191919" stroke-width="1.25" />
+  <text x="532.00" y="113.50" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#4f4e48">01</text>
+  <text x="550.00" y="113.80" font-family="&quot;Archivo&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#191919">samples + indices</text>
+  <text x="550.00" y="127.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500" fill="#4f4e48">19 401 pts · 3D float32</text>
+  <line x1="624.00" y1="134.00" x2="624.00" y2="144.00" stroke="#191919" stroke-width="1.40" />
+  <polygon points="624.00,148.00 620.20,142.50 627.80,142.50" fill="#191919" />
+  <rect x="524.00" y="148.00" width="200.00" height="35.00" fill="#faf9f5" stroke="#191919" stroke-width="1.25" />
+  <text x="532.00" y="162.50" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#b53e13">02</text>
+  <text x="550.00" y="162.80" font-family="&quot;Archivo&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#191919">KDTree build</text>
+  <text x="550.00" y="176.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500" fill="#4f4e48">leaf 46 · midpoint split</text>
+  <line x1="624.00" y1="183.00" x2="624.00" y2="193.00" stroke="#191919" stroke-width="1.40" />
+  <polygon points="624.00,197.00 620.20,191.50 627.80,191.50" fill="#191919" />
+  <rect x="524.00" y="197.00" width="200.00" height="35.00" fill="#faf9f5" stroke="#191919" stroke-width="1.25" />
+  <text x="532.00" y="211.50" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#b53e13">03</text>
+  <text x="550.00" y="211.80" font-family="&quot;Archivo&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#191919">core distances (kNN)</text>
+  <text x="550.00" y="225.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500" fill="#4f4e48">k = 5 · parallel traversal</text>
+  <line x1="624.00" y1="232.00" x2="624.00" y2="242.00" stroke="#c94a1c" stroke-width="1.40" />
+  <polygon points="624.00,246.00 620.20,240.50 627.80,240.50" fill="#c94a1c" />
+  <rect x="524.00" y="246.00" width="200.00" height="35.00" fill="#f4e6df" stroke="#c94a1c" stroke-width="1.75" />
+  <text x="532.00" y="260.50" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#b53e13">04</text>
+  <text x="550.00" y="260.80" font-family="&quot;Archivo&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#191919">dual tree Boruvka MST</text>
+  <text x="550.00" y="274.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500" fill="#b53e13">mutual reachability graph</text>
+  <line x1="624.00" y1="281.00" x2="624.00" y2="291.00" stroke="#c94a1c" stroke-width="1.40" />
+  <polygon points="624.00,295.00 620.20,289.50 627.80,289.50" fill="#c94a1c" />
+  <rect x="524.00" y="295.00" width="200.00" height="35.00" fill="#faf9f5" stroke="#191919" stroke-width="1.25" />
+  <text x="532.00" y="309.50" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#b53e13">05</text>
+  <text x="550.00" y="309.80" font-family="&quot;Archivo&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#191919">single linkage dendrogram</text>
+  <text x="550.00" y="323.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500" fill="#4f4e48">sorted union find merges</text>
+  <line x1="624.00" y1="330.00" x2="624.00" y2="340.00" stroke="#191919" stroke-width="1.40" />
+  <polygon points="624.00,344.00 620.20,338.50 627.80,338.50" fill="#191919" />
+  <rect x="524.00" y="344.00" width="200.00" height="35.00" fill="#191919" stroke="#191919" stroke-width="1.50" />
+  <text x="532.00" y="358.50" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#f3f2ed">06</text>
+  <text x="550.00" y="358.80" font-family="&quot;Archivo&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#faf9f5">condensed tree + labels</text>
+  <text x="550.00" y="372.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500" fill="#d4d1c7">EOM stability · flat IDs</text>
+  <line x1="738.00" y1="165.50" x2="738.00" y2="361.50" stroke="#c94a1c" stroke-width="1.25" />
+  <line x1="724.00" y1="165.50" x2="738.00" y2="165.50" stroke="#c94a1c" stroke-width="0.95" stroke-dasharray="3 2" />
+  <line x1="734.80" y1="168.70" x2="741.20" y2="162.30" stroke="#c94a1c" stroke-width="1.60" />
+  <text x="747.00" y="164.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#b53e13">0.8 ms</text>
+  <text x="747.00" y="176.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="500" fill="#4f4e48">KDTree build</text>
+  <line x1="724.00" y1="263.50" x2="738.00" y2="263.50" stroke="#c94a1c" stroke-width="0.95" stroke-dasharray="3 2" />
+  <line x1="734.80" y1="266.70" x2="741.20" y2="260.30" stroke="#c94a1c" stroke-width="1.60" />
+  <text x="747.00" y="262.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#b53e13">9.0 ms</text>
+  <text x="747.00" y="274.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="500" fill="#4f4e48">cumul. MST</text>
+  <line x1="724.00" y1="361.50" x2="738.00" y2="361.50" stroke="#c94a1c" stroke-width="0.95" stroke-dasharray="3 2" />
+  <line x1="734.80" y1="364.70" x2="741.20" y2="358.30" stroke="#c94a1c" stroke-width="1.60" />
+  <text x="747.00" y="360.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#b53e13">10.2 ms</text>
+  <text x="747.00" y="372.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="500" fill="#4f4e48">full HDBSCAN</text>
+  <line x1="524.00" y1="390.00" x2="820.00" y2="390.00" stroke="#191919" stroke-width="1.50" />
+  <polygon points="804.00,390.00 799.20,396.96 808.80,396.96" fill="#f3f2ed" stroke="#191919" stroke-width="1.35" />
+  <rect x="0.75" y="0.75" width="838.50" height="424.50" fill="none" stroke="#191919" stroke-width="1.50" />
+</svg>

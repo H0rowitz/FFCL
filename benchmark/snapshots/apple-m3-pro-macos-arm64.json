@@ -201,8 +201,8 @@
     "ffcl__radius__k0__d4__n10000__t6__leaf33": 0.060758
   },
   "notes": [
-    "**Single-threaded**: faster in every cell (95/95), scaling from `1.11\u20131.46\u00d7` on 1-D/2-D/3-D tree/HDBSCAN up to `1.81\u20132.01\u00d7` on DBSCAN and `2.31\u20132.50\u00d7` on 10-D MST/HDBSCAN.",
-    "**6-threaded**: faster in 91/95 cells, peaking at `2.48\u00d7` on 3-D DBSCAN (`1.19 ms` vs `2.94 ms`) and `2.33\u00d7` on 2-D DBSCAN (`0.43 ms` vs `1.01 ms`). The only 4 slower cells are 2-D/3-D/4-D/10-D `kmeans` (`0.73\u20130.96\u00d7`), where the baseline ran `-Ofast -march=native` (+34\u201353% on KMeans) and M3 Pro's asymmetric `5P + 6E` core layout places the 6th OpenMP worker on an Efficiency core at Hamerly's frequent per-iteration barriers.",
-    "**macOS OpenMP runtime note**: Homebrew `libomp` defaults to `KMP_BLOCKTIME=0ms` on macOS, putting worker threads to sleep after every parallel region and slowing 2-D 6-thread KMeans by `2.67\u00d7` (`2.32 ms` vs `0.87 ms`); `bench_env.sh` sets `KMP_BLOCKTIME=200` on Darwin for parity with Linux OpenMP."
+    "Single threaded runs are faster in every cell (95 of 95), spanning 1.11× to 1.49× on 1D, 2D, and 3D tree and HDBSCAN rows (excluding radius), 1.57× to 2.01× on DBSCAN, and 2.20× to 2.50× on 10D MST and HDBSCAN.",
+    "Six threaded runs are faster in 91 of 95 cells, peaking at 2.48× on 3D DBSCAN (1.19 ms vs 2.94 ms) and 2.33× on 2D DBSCAN (0.43 ms vs 1.01 ms). The 4 slower cells are 2D, 3D, 4D, and 10D `kmeans` (0.73× to 0.96×), where the baseline ran `-Ofast -march=native` (+34% to 53% on KMeans) and the Apple M3 Pro asymmetric 5P + 6E layout places the 6th OpenMP worker on an Efficiency core at Hamerly per iteration barriers.",
+    "Homebrew `libomp` defaults to `KMP_BLOCKTIME=0ms` on macOS, putting worker threads to sleep after every parallel region and slowing 2D 6 thread KMeans by 2.67× (2.32 ms vs 0.87 ms). `bench_env.sh` sets `KMP_BLOCKTIME=200` on Darwin to match Linux OpenMP active wait behavior."
   ]
 }

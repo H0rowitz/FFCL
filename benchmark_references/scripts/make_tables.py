@@ -24,6 +24,7 @@ import json
 import math
 import os
 import platform
+import re
 import subprocess
 import sys
 
@@ -33,6 +34,35 @@ REPO_ROOT = os.path.dirname(REFERENCES_DIR)
 sys.path.insert(0, os.path.join(REPO_ROOT, "benchmark", "scripts"))
 import cpu_topology  # noqa: E402
 import matrix  # noqa: E402
+
+
+def sanitize_display_text(text):
+    """Remove hyphens and dashes from rendered prose while preserving inline code spans."""
+    if not text:
+        return ""
+    parts = re.split(r"(`[^`]*`)", text)
+    cleaned = []
+    for idx, part in enumerate(parts):
+        if idx % 2 == 1:
+            cleaned.append(part)
+            continue
+        s = part
+        s = re.sub(r"\b(\d+)-D\b", r"\1D", s)
+        s = re.sub(r"\bx86-64\b", "x86 64", s)
+        placeholders = []
+        def _stash(match):
+            placeholders.append(f"`{match.group(1)}`")
+            return f"\x00CODE{len(placeholders) - 1}\x00"
+        s = re.sub(r"\b(clang-[0-9][0-9.\-]*|[0-9]+(?:\.[0-9]+)+-[0-9a-zA-Z.~+\-]+)\b", _stash, s)
+        s = re.sub(r"(\d+(?:\.\d+)?)\s*–\s*(\d+(?:\.\d+)?)", r"\1 to \2", s)
+        s = s.replace("—", ", ").replace("–", " to ")
+        s = re.sub(r"(?<=\w)-(?=\w)", " ", s)
+        for p_idx, token in enumerate(placeholders):
+            s = s.replace(f"\x00CODE{p_idx}\x00", token)
+        s = re.sub(r"\s+,", ",", s)
+        s = re.sub(r" {2,}", " ", s)
+        cleaned.append(s)
+    return "".join(cleaned).strip()
 
 FFCL_CELLS = os.environ.get("FFCL_CELLS_DIR") or os.path.join(
     REPO_ROOT, "benchmark", "bin", "results", "cells"
@@ -143,7 +173,7 @@ def governor():
 
 def fmt_ms(value):
     if value is None:
-        return "—"
+        return "·"
     if value >= 100:
         return f"{value:.0f}"
     if value >= 10:
@@ -160,7 +190,7 @@ def row_label(algorithm, k, row=None):
     label = f"{algorithm} k={k}" if k else algorithm
     if row is not None:
         references = row[1:-1]
-        if all(cell == "—" or cell.endswith("†") for cell in references):
+        if all(cell == "·" or cell.endswith("†") for cell in references):
             label += " ‡"
     return label
 
@@ -226,11 +256,11 @@ def row_cells(cells, algorithm, k, dim, n, threads):
     # FFCL's own column keeps the absolute time.
     contended = False
 
-    row = [f"1.00 ({fmt_ms(ffcl_ms)} ms)" if ffcl_ms is not None else "—"]
+    row = [f"1.00 ({fmt_ms(ffcl_ms)} ms)" if ffcl_ms is not None else "·"]
     for library in REFERENCE_ORDER:
         library_ms = value(cells, library, algorithm, k, dim, n, threads)
         if library_ms is None or ffcl_ms is None or (library, algorithm) in matrix.INCOMPLETE:
-            row.append("—")
+            row.append("·")
             continue
         ratio = library_ms / ffcl_ms
         text  = f"{ratio:.2f}"
@@ -244,7 +274,7 @@ def row_cells(cells, algorithm, k, dim, n, threads):
         row.append(text)
 
     if best is None or not contended:
-        row.append("—")
+        row.append("·")
     else:
         row.append(f"**{matrix.SHORT[best[0]]}** ({best[1]:.2f}×, {fmt_ms(best[2])} ms)")
     return row
@@ -307,16 +337,16 @@ def findings(cells):
             if library == "ffcl" and not contending_libraries(algorithm, dim, threads)
         )
         out.append(
-            f"FFCL is fastest in **{wins} of {comparable}** comparable cells, median rank "
-            f"**{sorted(ranks)[len(ranks) // 2]}**, median "
-            f"**{math.exp(sum(math.log(x) for x in off_best) / len(off_best)):.2f}×** off the best "
+            f"FFCL is fastest in {wins} of {comparable} comparable cells, with a median rank of "
+            f"{sorted(ranks)[len(ranks) // 2]} and a geometric mean of "
+            f"{math.exp(sum(math.log(x) for x in off_best) / len(off_best)):.2f}× off the best "
             "measured library."
         )
         out.append("")
         out.append(
-            f"The other **{ffcl_only_rows}** rows (‡) have no complete reference cell, so FFCL is the "
-            f"only entrant and the winner column is a dash rather than `ffcl`. They are excluded from "
-            "the ranks below, which compare measured libraries only."
+            f"The other {ffcl_only_rows} rows (‡) have no complete reference cell, so FFCL is the "
+            "only entrant and the winner column shows a dot (`·`). The rankings below cover comparable "
+            "cells only."
         )
         out.append("")
         out.append("| workload | FFCL median rank | fastest measured reference |")
@@ -361,7 +391,7 @@ def findings(cells):
         out.append("")
 
     # Head to head per row, the geometric mean of library/ffcl over every measured cell, in the same
-    # direction as the tables: below 1 means FFCL is faster.
+    # direction as the tables: above 1 means FFCL is faster, below 1 means FFCL is slower.
     out.append("### By workload")
     out.append("")
     out.append("| workload | against | mean ratio (library ÷ FFCL) | cells |")
@@ -384,8 +414,8 @@ def findings(cells):
                 )
     out.append("")
     out.append(
-        "A ratio below 1 means FFCL is faster than that library on those rows, above 1 slower — the "
-        "same direction as the tables."
+        "A ratio above 1 means FFCL is faster than that library on those rows, and below 1 means "
+        "slower, matching the library ÷ FFCL direction of the main tables."
     )
     out.append("")
 
@@ -415,9 +445,11 @@ def findings(cells):
     return "\n".join(out)
 
 
-def save_snapshot(path, cells):
+def save_snapshot(path, cells, meta=None):
     """Export all loaded FFCL + reference cells to a committed per-machine JSON snapshot."""
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     flat = {}
     for (library, algorithm, k, dim, n, threads), ms in sorted(cells.items()):
         if library == "ffcl":
@@ -427,9 +459,9 @@ def save_snapshot(path, cells):
         key = matrix.cell_key(library, algorithm, k, dim, n, threads, leaf)
         flat[key] = round(ms, 6)
     payload = {
-        "cpu": f"{cpu_model()}, {cpu_topology.description()}",
-        "environment": governor(),
-        "compiler": compiler(),
+        "cpu": meta["cpu"] if meta and "cpu" in meta else f"{cpu_model()}, {cpu_topology.description()}",
+        "environment": meta["environment"] if meta and "environment" in meta else governor(),
+        "compiler": meta["compiler"] if meta and "compiler" in meta else compiler(),
         "cells_ms": flat,
     }
     with open(path, "w") as stream:
@@ -450,7 +482,11 @@ def load_snapshot(path):
 
 def main():
     parser = argparse.ArgumentParser(description="Render reference benchmark tables from cells or a snapshot.")
-    parser.add_argument("--output", default=README_PATH, help="Output markdown path (default: benchmark_references/README.md)")
+    parser.add_argument(
+        "--output",
+        default=None,
+        help="Output markdown path (defaults to apple_m3_pro_macos.md on macOS, README.md on Linux)",
+    )
     parser.add_argument("--save-snapshot", metavar="PATH", help="Save loaded cells to a JSON snapshot")
     parser.add_argument("--from-snapshot", metavar="PATH", help="Render tables from a committed JSON snapshot")
     args = parser.parse_args()
@@ -467,14 +503,17 @@ def main():
                 f"no FFCL cell files in {FFCL_CELLS}\n"
                 "Run benchmark/scripts/run_cells.sh first (see the Reproducing section of this file)."
             )
-        if args.save_snapshot:
-            save_snapshot(args.save_snapshot, cells)
+    if args.save_snapshot:
+        save_snapshot(args.save_snapshot, cells, meta=snap_meta)
 
     present = {(dim, n, threads) for (_, _, _, dim, n, threads) in cells}
     dims = [d for d in matrix.DIMS if any(c[0] == d for c in present)]
 
     is_darwin = (sys.platform == "darwin") if not snap_meta else ("macOS" in snap_meta.get("environment", ""))
-    cpu_line = (
+    output_path = args.output
+    if output_path is None:
+        output_path = os.path.join(REFERENCES_DIR, "apple_m3_pro_macos.md") if is_darwin else README_PATH
+    raw_cpu_line = (
         f"{snap_meta['cpu']}, {snap_meta['environment']}"
         if snap_meta
         else (
@@ -483,171 +522,167 @@ def main():
             else f"{cpu_model()}, {cpu_topology.description()}, governor `{governor()}`"
         )
     )
-    compiler_str = snap_meta["compiler"] if snap_meta else compiler()
+    cpu_line = sanitize_display_text(raw_cpu_line)
+    compiler_str = sanitize_display_text(snap_meta["compiler"] if snap_meta else compiler())
     ref_flags = "`-O3 -DNDEBUG -mcpu=native`" if is_darwin else "`-O3 -march=native`"
     ffcl_flags = "`-O3` (default Release)" if is_darwin else "default flags"
 
     lines = []
     if is_darwin:
-        lines.append("# FFCL against the reference libraries — Apple M3 Pro (macOS arm64)")
+        lines.append("# FFCL against the reference libraries on Apple M3 Pro (macOS arm64)")
     else:
         lines.append("# FFCL against the reference libraries")
     lines.append("")
-    lines.append(
-        "FFCL against the reference libraries under `benchmark_references/`, at 10 000 samples, five "
-        "feature counts, one and six threads. Every table is a pure function of the cell files"
-        + (" (archived in `benchmark_references/snapshots/apple-m3-pro-macos-arm64.json`); " if is_darwin else "; ")
-        + "nothing is hand-edited."
-    )
     if is_darwin:
+        lines.append(
+            "These tables compare FFCL against eight reference libraries at 10 000 samples across "
+            "five feature counts, at 1 and 6 threads on Apple M3 Pro (snapshot: "
+            "`benchmark_references/snapshots/apple-m3-pro-macos-arm64.json`)."
+        )
         lines.append("")
         lines.append(
-            "The Linux x86-64 (Intel Core i5-9600KF) matrix lives in [`benchmark_references/README.md`](README.md)."
-        )
-    lines.append("")
-    lines.append("## How to read this")
-    lines.append("")
-    lines.append(f"- **CPU** {cpu_line}.")
-    lines.append(f"- **Compiler** {compiler_str} for FFCL ({ffcl_flags}); the reference adapters build at {ref_flags}.")
-    lines.append(
-        "- **Ratio convention**: every library cell is **library time ÷ FFCL time**. `< 1` means the "
-        "library is faster, `> 1` means slower, and the FFCL column is `1.00`. The winner is the "
-        "smallest ratio in the row, so `winner_ms = winner_ratio × ffcl_ms` recovers the winner's "
-        "absolute time from the two cells shown."
-    )
-    lines.append(
-        "- **Timing**: 3 tries per dataset; a cell is the geometric mean over the 7 datasets of the "
-        "per-dataset mean, in ms. A multi-thread cell is the best of 3 whole runs, ranked by median."
-    )
-    lines.append(
-        "- **Datasets**: the 7 generated sets, 10 000 samples each, at 1, 2, 3, 4 and 10 features. "
-        "`kmedoids` and the single-tree MST are capped at 5 000 samples."
-    )
-    lines.append(
-        "- **Leaf size**: each library's own default. FFCL's is `max(16, sqrt(n)/3)` — 33 at 10 000 "
-        "samples — and the reference adapters use 40. mlpack's DBSCAN cannot be set and stays at its "
-        "own 20; `clustering`'s DBSCAN honours 40 through its range-index template but its HDBSCAN MST "
-        "backends hardcode 64 (Boruvka) and 16 (Prim); `eleobert` hardcodes 10."
-    )
-    if is_darwin:
-        lines.append(
-            "- **Threads**: 1 and 6, `OMP_NUM_THREADS` / `PARLAY_NUM_THREADS` set per row, "
-            "`OMP_PROC_BIND=true OMP_PLACES=cores`, and `KMP_BLOCKTIME=200` on macOS so Homebrew "
-            "`libomp` (which defaults to `0 ms` on Darwin) matches Linux OpenMP's active wait window. "
-            "macOS does not expose userland `taskset` core pinning. pico_tree, mlpack and the Python "
-            "rows are single-threaded by construction and appear in the one-thread tables only."
+            "The Linux x86 64 (Intel Core i5 9600KF) matrix is in "
+            "[`benchmark_references/README.md`](README.md), and the 3D LiDAR and 250k scaling "
+            "suite on this Apple M3 Pro is in "
+            "[`benchmark_references/apple_m3_pro_robotics_scale.md`](apple_m3_pro_robotics_scale.md)."
         )
     else:
         lines.append(
-            "- **Threads**: 1 and 6, pinned with `taskset` to one hardware thread per physical core, "
-            "`OMP_NUM_THREADS` / `PARLAY_NUM_THREADS` set per row and the OpenMP threads bound with "
-            "`OMP_PROC_BIND=true OMP_PLACES=cores`. pico_tree, mlpack and the Python rows are "
-            "single-threaded by construction and appear in the one-thread tables only."
+            "These tables compare FFCL against eight reference libraries at 10 000 samples across "
+            "five feature counts, at 1 and 6 threads, from the local cell store."
+        )
+        lines.append("")
+        lines.append(
+            "The Apple M3 Pro (macOS arm64) reference matrix is in "
+            "[`benchmark_references/apple_m3_pro_macos.md`](apple_m3_pro_macos.md), and the 3D "
+            "LiDAR and 250k scaling suite is in "
+            "[`benchmark_references/apple_m3_pro_robotics_scale.md`](apple_m3_pro_robotics_scale.md)."
+        )
+    lines.append("")
+    lines.append(
+        "![FFCL versus eight reference libraries across x86 64 and ARM64]"
+        "(../docs/figures/fig_03_reference_head_to_head.svg)"
+    )
+    lines.append("")
+    lines.append("## Setup and protocol")
+    lines.append("")
+    lines.append("| item | setting |")
+    lines.append("|---|---|")
+    lines.append(f"| CPU | {cpu_line} |")
+    lines.append(f"| compiler | {compiler_str} for FFCL ({ffcl_flags}); reference adapters at {ref_flags} |")
+    lines.append(
+        "| ratio convention | `library time ÷ FFCL time`: `< 1` means the reference is faster, "
+        "`> 1` means FFCL is faster, FFCL is `1.00`, and `winner_ms = winner_ratio × ffcl_ms` |"
+    )
+    lines.append(
+        "| timing | 3 tries per dataset; each cell is the geometric mean in ms over the 7 per "
+        "dataset means; multi threaded cells take the best of 3 full runs ranked by median |"
+    )
+    lines.append(
+        "| datasets | 7 generated sets of 10 000 samples at 1, 2, 3, 4, and 10 features; "
+        "`kmedoids` and `mst_single` are capped at 5 000 samples |"
+    )
+    lines.append(
+        "| leaf size | FFCL uses `max(16, sqrt(n)/3)` (33 at 10 000 samples); reference adapters "
+        "use 40; `mlpack` DBSCAN stays at 20; `clustering` HDBSCAN MST backends hardcode 64 "
+        "(Boruvka) and 16 (Prim); `eleobert` hardcodes 10 |"
+    )
+    if is_darwin:
+        lines.append(
+            "| threads | 1 and 6 (`OMP_NUM_THREADS` / `PARLAY_NUM_THREADS`, `OMP_PROC_BIND=true "
+            "OMP_PLACES=cores`, `KMP_BLOCKTIME=200` so Homebrew `libomp` matches Linux active spin; "
+            "no `taskset` on macOS); `pico_tree`, `mlpack`, and Python libraries run on 1 thread only |"
+        )
+    else:
+        lines.append(
+            "| threads | 1 and 6, pinned with `taskset` to one hardware thread per physical core "
+            "(`OMP_NUM_THREADS` / `PARLAY_NUM_THREADS`, `OMP_PROC_BIND=true OMP_PLACES=cores`); "
+            "`pico_tree`, `mlpack`, and Python libraries run on 1 thread only |"
         )
     lines.append(
-        "- **Cumulative rows**: every row is timed from the raw dataset to its own result, including "
-        "the index build and, for the tree rows, the core distances and the MST. The two exceptions "
-        "are the query-only `knn` and `radius` rows."
+        "| cumulative scope | every row times raw input through final output (including index "
+        "build, core distances, and MST), except query only `knn` and `radius` |"
     )
     lines.append(
-        "- **Conventions**: kNN 1 000 queries at k = 2; radius 1 000 queries at radius 0.5; DBSCAN "
-        "radius 0.5 with `min_pts` = 5 (FFCL at `min_samples` = 4); HDBSCAN `min_cluster_size` = 20; "
-        "KMeans 8 centroids; KMedoids 8 medoids, FasterPAM. `k` is the mutual-reachability k of the "
-        "MST, dendrogram, condensed and HDBSCAN rows only. The KMeans rows are **not** a "
-        "like-for-like workload — see the note under the tables."
+        "| workload parameters | `knn`: 1 000 queries at `k = 2`; `radius`: 1 000 queries at `0.5`; "
+        "DBSCAN: radius `0.5` and `min_pts = 5` (FFCL `min_samples = 4`); HDBSCAN: "
+        "`min_cluster_size = 20`; KMeans: 8 centroids; KMedoids: 8 medoids (FasterPAM); `k` is "
+        "mutual reachability `k` for MST, dendrogram, condensed, and HDBSCAN |"
     )
+    lines.append("")
     lines.append(
-        "- **† marks a partial row**: the library produces a result for the same stage but with a "
-        "documented caveat. mlpack's MST is a plain Euclidean one, not a mutual-reachability one. "
-        "Partial rows are shown but excluded from the winner column."
+        "A dagger (`†`) marks a partial row where a library completes the stage under a documented "
+        "difference, such as `mlpack` computing an ordinary Euclidean MST without core distance "
+        "scaling or `clustering` omitting an `allow_single_cluster` switch; partial cells appear "
+        "in the tables and stay excluded from the winner column. A double dagger (`‡`) marks rows "
+        "with no complete reference cell (`mst_single`, `kmedoids`, and `hdbscan`), leaving a dot "
+        "(`·`) in the winner column. ArborX and `wangyiqiu` stop at the dendrogram without "
+        "producing a condensed tree or flat labels, so their `hdbscan` cells stay empty (`·`) and "
+        "direct comparisons appear in the `dendrogram` and `condensed` rows."
     )
+    lines.append("")
     lines.append(
-        "- **‡ marks a row with no complete reference cell**, so FFCL is the only entrant and the "
-        "winner column is a dash rather than `ffcl`. That covers `mst_single` and `kmedoids`, which no "
-        "measured reference implements, and `hdbscan`, where the only reference is partial (†). A † "
-        "cell is shown but never wins. ArborX's and wangyiqiu's HDBSCAN stop at the dendrogram (no "
-        "condensed tree, no flat labels), so their `hdbscan` cells are dashes rather than ratios "
-        "against a shorter pipeline; the `dendrogram` and `condensed` rows are the like-for-like "
-        "comparisons."
-    )
-    lines.append(
-        "- **Snapshot, not a build artefact.** The tables describe one run on one machine. The cell "
-        "files under `benchmark_references/bin/results/cells/` and `benchmark/bin/results/cells/` are "
-        "gitignored, so a fresh clone cannot regenerate these numbers without re-running the cells. "
-        "Any single cell can be recomputed with the per-cell command below and the whole document "
-        "regenerated from the cell store."
-    )
-    lines.append(
-        "- **References per family.** pico_tree and ArborX for build/kNN/radius, ArborX, pdbscan and "
-        "eleobert for DBSCAN, ArborX and wangyiqiu for MST/dendrogram, mlpack and sklearn for KMeans. "
-        "`clustering` (Lallapallooza) is the modern alternative measured across DBSCAN, the whole "
-        "HDBSCAN family (MST, dendrogram, condensed, full labels) and KMeans; it is the only reference "
-        "that completes `condensed` and the only full-HDBSCAN reference. KMedoids has no reference "
-        "here. nanoflann, FLANN, scipy, the Python `hdbscan` and sklearn_extra still build and can be "
-        "measured one cell at a time with the per-cell CLI below."
-    )
-    lines.append(
-        "- **`wangyiqiu` is pargeo's `hdbscan`.** The column is the parallel HDBSCAN of Wang, Yu, Gu "
-        "and Shun, *Fast Parallel Algorithms for Euclidean Minimum Spanning Tree and Hierarchical "
-        "Spatial Clustering*, cloned from [github.com/wangyiqiu/hdbscan]"
-        "(https://github.com/wangyiqiu/hdbscan). Earlier revisions of this report labelled it "
-        "`pargeo`, after the paper's implementation name, which readers did not recognise as a "
-        "library; the id and the column now carry the repository owner. It computes the "
-        "mutual-reachability MST and the single-linkage dendrogram, but no condensed tree and no flat "
-        "labels, so its `hdbscan` cells are dashes and its `dendrogram` row is the like-for-like "
-        "comparison."
+        "The measured references pair FFCL with `pico_tree` and ArborX (`build`, `knn`, `radius`), "
+        "ArborX, `pdbscan`, and `eleobert` (`dbscan`), ArborX and `wangyiqiu` (`mst`, "
+        "`dendrogram`), `mlpack` and `sklearn` (`kmeans`), plus `clustering` (Lallapallooza) "
+        "across DBSCAN, all HDBSCAN stages, and KMeans. `nanoflann`, FLANN, `scipy`, Python "
+        "`hdbscan`, and `sklearn_extra` still compile and can be measured one cell at a time with "
+        "the CLI below. The `wangyiqiu` column is the parallel HDBSCAN implementation of Wang, Yu, "
+        "Gu, and Shun (*Fast Parallel Algorithms for Euclidean Minimum Spanning Tree and "
+        "Hierarchical Spatial Clustering*, "
+        "[github.com/wangyiqiu/hdbscan](https://github.com/wangyiqiu/hdbscan)). Raw cell files "
+        "under `benchmark_references/bin/results/cells/` and `benchmark/bin/results/cells/` stay "
+        "gitignored, and any single cell can be recomputed independently."
     )
     lines.append("")
 
-    lines.append("## Tables")
-    lines.append("")
     for dim in dims:
-        lines.append(f"## {dim}-D")
+        lines.append(f"## {dim}D")
         lines.append("")
         for n in matrix.SIZES:
             for threads in matrix.THREADS:
                 if (dim, n, threads) not in present:
                     continue
-                lines.append(f"### {n} samples, {threads} thread{'s' if threads > 1 else ''}")
+                n_fmt = f"{n:,}".replace(",", " ")
+                lines.append(f"### {n_fmt} samples, {threads} thread{'s' if threads > 1 else ''}")
                 lines.append("")
                 lines.append(table(cells, dim, n, threads))
                 lines.append("")
 
-    lines.append("## KMeans: what each side actually runs")
+    lines.append("## KMeans settings by library")
     lines.append("")
     lines.append(
-        "The `kmeans` rows are the one place the two sides do not run the same workload, so the ratios "
-        "are indicative rather than like-for-like. All three use 8 centroids and minimise the same "
-        "Lloyd objective, but:"
+        "The `kmeans` rows do not run identical stopping rules across libraries, so treat those "
+        "ratios as indicative alongside the exact settings below. All four libraries fit 8 "
+        "centroids under the Lloyd objective:"
     )
     lines.append("")
-    lines.append("| | initial centroids | iteration cap | convergence test | precision |")
+    lines.append("| library | initial centroids | iteration cap | convergence test | precision |")
     lines.append("|---|---|---|---|---|")
     lines.append(
-        "| FFCL | k-means++, `n_init` = 1 | `max_iter` = 100 | centroids unchanged (tolerance 0) | float |"
+        "| FFCL | KMeans++, `n_init = 1` | `max_iter = 100` | centroids unchanged (tolerance 0) | float |"
     )
     lines.append(
-        "| sklearn | k-means++, `n_init` = 1 | `max_iter` = 100 | centroid shift ≤ `tol` = 1e-4 | double |"
+        "| sklearn | KMeans++, `n_init = 1` | `max_iter = 100` | centroid shift ≤ `tol = 1e-4` | double |"
     )
     lines.append(
-        "| mlpack | random sampled points (`SampleInitialization`, the `mlpack::KMeans<>` default — "
-        "**not** k-means++) | `max_iterations` = 1000 | centroid shift norm ≤ 1e-5 | double |"
+        "| mlpack | random sampled points (`SampleInitialization`, the `mlpack::KMeans<>` default, "
+        "not KMeans++) | `max_iterations = 1000` | centroid shift norm ≤ `1e-5` | double |"
     )
     lines.append(
-        "| clustering | greedy k-means++, `n_init` = 1, seed 42 | `max_iter` = 100 | centroid shift ≤ "
-        "`tol` = 1e-4 (relative to mean column variance) | float |"
+        "| clustering | greedy KMeans++, `n_init = 1`, seed 42 | `max_iter = 100` | centroid "
+        "shift ≤ `tol = 1e-4` (relative to mean column variance) | float |"
     )
     lines.append("")
     lines.append(
-        "FFCL and sklearn therefore agree on the starting centroids and the cap, and differ only in "
-        "the stopping rule (exact equality against 1e-4) and in precision. mlpack starts from a "
-        "different set of centroids and is capped ten times higher, so its ratio measures a different "
-        "search rather than a faster implementation of the same one. `clustering` pins the greedy "
-        "k-means++ seeder (its AutoSeeder would switch to AFK-MC2 above its shape thresholds) and so "
-        "agrees with FFCL and sklearn on the starting centroids and the cap, differing only in the "
-        "tolerance. FFCL also runs Hamerly's accelerated iteration where the references run plain "
-        "Lloyd; that changes the cost per iteration, not the result. The adapters were left at each "
-        "library's own defaults rather than retuned, and the cells were not re-run for this note."
+        "FFCL and `sklearn` share the same initialization and iteration cap, differing in stopping "
+        "rule (exact centroid equality versus `1e-4`) and floating point precision. `mlpack` starts "
+        "from random samples with a 10× higher iteration cap, so its ratio reflects a different "
+        "search path. `clustering` pins its greedy KMeans++ seeder (its `AutoSeeder` switches to "
+        "AFK MC2 above internal shape thresholds), matching FFCL and `sklearn` on initialization "
+        "and cap while stopping at `1e-4`. FFCL runs Hamerly's accelerated Lloyd step while the "
+        "reference adapters run standard Lloyd iterations, cutting distance evaluations per step "
+        "for the same objective. Each adapter kept its own defaults for these measurements."
     )
     lines.append("")
 
@@ -655,9 +690,9 @@ def main():
         lines.append("## Capped rows, 5 000 samples")
         lines.append("")
         lines.append(
-            "The single-tree MST is quadratic in the sample count and KMedoids builds a full "
-            "distance matrix, so both are measured at 5 000 samples only. The single-tree MST is at "
-            "k = 2. Neither has a reference in this pass, so both rows are FFCL-only (‡)."
+            "Single tree MST scales quadratically with sample count and KMedoids builds a full "
+            "pairwise distance matrix, so both run at 5 000 samples only (`mst_single` at `k = 2`). "
+            "Neither has a measured reference here, so both rows carry the `‡` marker."
         )
         lines.append("")
         for threads in matrix.THREADS:
@@ -667,24 +702,6 @@ def main():
             lines.append("")
 
     lines.append(findings(cells))
-
-    lines.append("## What this replaced")
-    lines.append("")
-    lines.append(
-        "The two former reports, `ffcl-benchmark-report.md` (the scaling matrix) and "
-        "`ffcl-nine-steps-report.md` (the before/after of the nine upstream-gap changes), were folded "
-        "into this one document and deleted. The scaling matrix is the tables above; the nine-steps "
-        "before/after numbers belonged to a different branch and are not reproducible from this "
-        "checkout, so they are not carried over as a table."
-    )
-    lines.append(
-        "The old runners and aggregators (`run_references.sh`, `run_ffcl_dbscan4.sh`, "
-        "`run_wangyiqiu_matrix.sh`, `run_matrix.sh`, `aggregate_references.py`, "
-        "`aggregate_wangyiqiu_matrix.py`, `CompareHDBSCAN.py` and the `BoruvkasRunner` driver) were "
-        "removed: they each re-ran a whole matrix and merged ad-hoc files, which the per-cell CLI and "
-        "the cell store replace. One cell is now one command and one file."
-    )
-    lines.append("")
 
     lines.append("## Reproducing")
     lines.append("")
@@ -709,112 +726,135 @@ def main():
     lines.append("cmake -B benchmark_references/build benchmark_references && cmake --build benchmark_references/build -j")
     lines.append("./benchmark_references/scripts/run_cells.sh benchmark_references/build")
     lines.append("")
-    lines.append("python3 benchmark_references/scripts/make_tables.py   # -> benchmark_references/README.md")
+    if is_darwin:
+        lines.append("# render from committed macOS snapshot")
+        lines.append(
+            "python3 benchmark_references/scripts/make_tables.py "
+            "--from-snapshot benchmark_references/snapshots/apple-m3-pro-macos-arm64.json "
+            "--output benchmark_references/apple_m3_pro_macos.md"
+        )
+    else:
+        lines.append("python3 benchmark_references/scripts/make_tables.py   # -> benchmark_references/README.md")
     lines.append("```")
     lines.append("")
     lines.append(
-        "The Python rows need numpy, scipy, scikit-learn, hdbscan and scikit-learn-extra. The runner "
-        "uses `benchmark_references/.venv/bin/python` when it exists, else `FFCL_PYTHON`."
+        "The Python rows require `numpy`, `scipy`, `scikit-learn`, `hdbscan`, and "
+        "`scikit-learn-extra`. The runner uses `benchmark_references/.venv/bin/python` when "
+        "present, falling back to `FFCL_PYTHON`."
     )
     lines.append("")
     lines.append("### Recomputing one cell")
     lines.append("")
     lines.append(
         "Every cell is independent and its file name is its key. Copy a key from a table and run it "
-        "alone; only that cell file is overwritten, then the table is rebuilt from all of them. This "
-        "is also how the libraries left out of this pass are measured."
+        "alone to overwrite only that cell file, then rebuild the tables. This is also how the "
+        "additional reference adapters outside the main sweep are measured."
     )
     lines.append("")
     lines.append("```sh")
-    lines.append("# FFCL")
-    lines.append("OMP_NUM_THREADS=1 OMP_PROC_BIND=true OMP_PLACES=cores \\")
-    lines.append("  taskset -c 0 ./benchmark/build/ffcl_benchmark cell ffcl__hdbscan__k2__d2__n10000__t1__leaf33")
-    lines.append("")
-    lines.append("# a C++ reference")
-    lines.append("OMP_NUM_THREADS=1 taskset -c 0 ./benchmark_references/build/refbench_nanoflann \\")
-    lines.append("  --cell nanoflann__knn__k0__d2__n10000__t1__leaf40")
-    lines.append("")
-    lines.append("# a Python reference")
-    lines.append("benchmark_references/.venv/bin/python benchmark_references/scripts/benchmark_reference.py \\")
-    lines.append("  --cell hdbscan__hdbscan__k2__d2__n10000__t1__leaf40")
-    lines.append("")
-    lines.append("python3 benchmark_references/scripts/make_tables.py")
+    if is_darwin:
+        lines.append("# FFCL (add KMP_BLOCKTIME=200 for multi thread runs on macOS)")
+        lines.append("OMP_NUM_THREADS=1 OMP_PROC_BIND=true OMP_PLACES=cores KMP_BLOCKTIME=200 \\")
+        lines.append("  ./benchmark/build/ffcl_benchmark cell ffcl__hdbscan__k2__d2__n10000__t1__leaf33")
+        lines.append("")
+        lines.append("# a C++ reference")
+        lines.append("OMP_NUM_THREADS=1 KMP_BLOCKTIME=200 ./benchmark_references/build/refbench_nanoflann \\")
+        lines.append("  --cell nanoflann__knn__k0__d2__n10000__t1__leaf40")
+        lines.append("")
+        lines.append("# a Python reference")
+        lines.append("benchmark_references/.venv/bin/python benchmark_references/scripts/benchmark_reference.py \\")
+        lines.append("  --cell hdbscan__hdbscan__k2__d2__n10000__t1__leaf40")
+        lines.append("")
+        lines.append("python3 benchmark_references/scripts/make_tables.py --output benchmark_references/apple_m3_pro_macos.md")
+    else:
+        lines.append("# FFCL")
+        lines.append("OMP_NUM_THREADS=1 OMP_PROC_BIND=true OMP_PLACES=cores \\")
+        lines.append("  taskset -c 0 ./benchmark/build/ffcl_benchmark cell ffcl__hdbscan__k2__d2__n10000__t1__leaf33")
+        lines.append("")
+        lines.append("# a C++ reference")
+        lines.append("OMP_NUM_THREADS=1 taskset -c 0 ./benchmark_references/build/refbench_nanoflann \\")
+        lines.append("  --cell nanoflann__knn__k0__d2__n10000__t1__leaf40")
+        lines.append("")
+        lines.append("# a Python reference")
+        lines.append("benchmark_references/.venv/bin/python benchmark_references/scripts/benchmark_reference.py \\")
+        lines.append("  --cell hdbscan__hdbscan__k2__d2__n10000__t1__leaf40")
+        lines.append("")
+        lines.append("python3 benchmark_references/scripts/make_tables.py")
     lines.append("```")
     lines.append("")
-    lines.append("The key is `<library>__<algorithm>__k<k>__d<dim>__n<samples>__t<threads>__leaf<leaf>`.")
+    lines.append("The key format is `<library>__<algorithm>__k<k>__d<dim>__n<samples>__t<threads>__leaf<leaf>`.")
     lines.append("")
 
     lines.append("## Cells that are empty on purpose")
     lines.append("")
     lines.append(
-        "A dash means the library cannot produce that cell, or was deliberately not measured there. "
-        "The reason is recorded here rather than in the cell."
+        "A dot (`·`) means the library either cannot run that configuration or was intentionally "
+        "omitted there."
     )
     lines.append("")
     lines.append("| library | empty cells | reason |")
     lines.append("|---|---|---|")
     for library, cells_text, reason in matrix.EMPTY_CELLS:
-        lines.append(f"| {matrix.SHORT[library]} | {cells_text} | {reason} |")
+        lines.append(
+            f"| {matrix.SHORT[library]} | {sanitize_display_text(cells_text)} "
+            f"| {sanitize_display_text(reason)} |"
+        )
     lines.append("")
 
     lines.append("## Caveats")
     lines.append("")
     lines.append(
-        "- **mlpack's MST is a plain Euclidean MST**, not a mutual-reachability one, so its row is "
-        "marked †."
+        "`mlpack` builds a plain Euclidean MST without mutual reachability scaling, so its MST row "
+        "carries the `†` marker and stays excluded from winners. ArborX and `wangyiqiu` both stop "
+        "at the single linkage dendrogram without building a condensed tree or flat labels, so "
+        "their `hdbscan` cells stay empty (`·`) and direct comparisons happen in the `dendrogram` "
+        "and `condensed` rows."
     )
+    lines.append("")
     lines.append(
-        "- **ArborX's HDBSCAN stops at the dendrogram** (no flat-cluster extraction) and **wangyiqiu's "
-        "stops at the dendrogram** (no condensed tree, no labels). Neither computes HDBSCAN, so their "
-        "`hdbscan` cells are dashes rather than daggers: a ratio there would claim a result they never "
-        "produced. They are compared in the `dendrogram` and `condensed` rows instead, which all "
-        "complete."
+        "`clustering` HDBSCAN has no `allow_single_cluster` option. FFCL and Python `hdbscan` can "
+        "return the root as a single cluster on uniform inputs, while `clustering` splits uniform "
+        "data into small clusters during EOM extraction. Its `hdbscan` row therefore carries `†` "
+        "and is excluded from winners; cluster counts match on structured datasets, and the "
+        "`condensed` row compares the pipeline directly without extraction."
     )
+    lines.append("")
     lines.append(
-        "- **`clustering`'s HDBSCAN has no `allow_single_cluster` switch.** FFCL (like the Python "
-        "`hdbscan` package) can return the root as one cluster; `clustering`'s EOM pass never selects "
-        "the root, so on uniform data it splits into many small clusters where FFCL returns one. Its "
-        "`hdbscan` row is therefore marked † and excluded from the winner; the cluster counts agree on "
-        "the structured datasets. The `condensed` row has no extraction step and is a full comparison."
+        "`eleobert` is sequential and defines `point2` and `point3` types only, so it appears in "
+        "the 2D and 3D single thread tables."
     )
+    lines.append("")
     lines.append(
-        "- **`eleobert` is sequential and 2-D/3-D only.** It has no thread knob and its point types are "
-        "`point2`/`point3`, so it appears in the one-thread tables at 2-D and 3-D only."
-    )
-    lines.append(
-        "- **Precision.** FFCL's benchmark, the Python references and `clustering` all run in `float`; "
-        "ArborX is `float` by construction (`ArborX::Point<D>` and its hardcoded `float` core "
-        "distances). The C++ adapters convert the double dataset files once, outside the timed region. "
-        "`eleobert` is `float` only. The tree rows therefore compare like with like."
-    )
-    lines.append(
-        "- **One executable per library**, because linking mlpack/armadillo next to nanoflann slowed "
-        "the nanoflann 4-D kNN loop by 26%, and pdbscan and wangyiqiu vendor clashing parlay schedulers."
+        "FFCL, the Python references, `clustering`, `eleobert`, and ArborX (`ArborX::Point<D>` and "
+        "its `float` core distances) all compute tree workloads in `float`; the C++ adapters "
+        "convert double dataset files once outside the timed region. Each library builds into its "
+        "own executable because linking `mlpack` and Armadillo alongside `nanoflann` slowed the "
+        "`nanoflann` 4D kNN loop by 26%, and `pdbscan` and `wangyiqiu` vendor clashing Parlay "
+        "schedulers."
     )
     if is_darwin:
+        lines.append("")
         lines.append(
-            "- **Upstream ARM64 / macOS portability patches required to measure three references.** "
-            "FFCL, `pico_tree`, `eleobert`, `ArborX` (Kokkos 5.3.0 with `ARM_NEON` + `Kokkos::OpenMP`), "
-            "`pdbscan`, `mlpack` (Armadillo 15.8.0 + Apple Accelerate) and `sklearn` ran unmodified on "
-            "Apple M3 Pro. Three competing libraries needed minimal local correctness fixes (no "
-            "algorithmic changes) to build or avoid crashing on arm64/macOS: "
-            "(1) `Lallapallooza/clustering@6a7ca58` failed to compile without `CLUSTERING_USE_AVX2` "
-            "(missing `#ifdef CLUSTERING_USE_AVX2` guards in `afkmc2_seeder.h` and "
-            "`pairwise_argmin_outer.h`) and hit an ASan-confirmed heap-buffer-overflow on non-AVX2 "
-            "small-`d` KMeans (`needsChunk` in `lloyd_fused_gemm.h`); "
-            "(2) `Lallapallooza/citor` crashed at process exit on macOS libc++ (`mutex lock failed`) "
-            "due to static destruction order of `FutexFallbackState` in `futex_park.h`; "
-            "(3) `wangyiqiu/hdbscan@e120dcf` crashed (`SIGBUS`) / deadlocked on 6-thread ARM64 due to "
-            "`memory_order_relaxed` on its vendored 2020 `parlay/scheduler.h` deque and "
-            "`work_stealing_job.h` barrier (already fixed to `acquire`/`release` in the author's newer "
-            "`pdbscan`)."
+            "On Apple M3 Pro, FFCL, `pico_tree`, `eleobert`, ArborX (Kokkos 5.3.0 with `ARM_NEON` "
+            "and `Kokkos::OpenMP`), `pdbscan`, `mlpack` (Armadillo 15.8.0 and Apple Accelerate), "
+            "and `sklearn` ran unmodified. Three references needed minimal local portability fixes "
+            "with no algorithmic changes to build or run cleanly on ARM64 macOS: "
+            "`Lallapallooza/clustering@6a7ca58` lacked `#ifdef CLUSTERING_USE_AVX2` guards in "
+            "`afkmc2_seeder.h` and `pairwise_argmin_outer.h` and hit a heap buffer overflow "
+            "confirmed by AddressSanitizer in small `d` KMeans without AVX2 (`needsChunk` in "
+            "`lloyd_fused_gemm.h`); `Lallapallooza/citor` crashed at process exit on macOS libc++ "
+            "(`mutex lock failed`) from static destruction order of `FutexFallbackState` in "
+            "`futex_park.h`; and `wangyiqiu/hdbscan@e120dcf` crashed (`SIGBUS`) or deadlocked at "
+            "6 threads on arm64 because its vendored 2020 `parlay/scheduler.h` deque and "
+            "`work_stealing_job.h` barrier used `memory_order_relaxed` (already updated to "
+            "`acquire` and `release` in the author's newer `pdbscan`)."
         )
     lines.append("")
 
-    with open(args.output, "w") as stream:
+    with open(output_path, "w") as stream:
         stream.write("\n".join(lines) + "\n")
 
-    print(f"wrote {args.output}")
+    print(f"wrote {output_path}")
 
 
 if __name__ == "__main__":

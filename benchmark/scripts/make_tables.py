@@ -24,6 +24,7 @@ import json
 import math
 import os
 import platform
+import re
 import subprocess
 import sys
 
@@ -34,12 +35,59 @@ CELLS_DIR = os.environ.get("FFCL_CELLS_DIR") or os.path.join(BENCHMARK_DIR, "bin
 SNAPSHOTS_DIR = os.environ.get("FFCL_SNAPSHOTS_DIR") or os.path.join(BENCHMARK_DIR, "snapshots")
 README_PATH = os.path.join(BENCHMARK_DIR, "README.md")
 
-# Put the original x86-64 baseline first so speedup ratios read consistently against it.
+# Put the original x86 64 baseline first so speedup ratios read consistently against it.
 BASELINE_ID = "intel-i5-9600kf-linux-x86_64"
 
 sys.path.insert(0, SCRIPTS_DIR)
 import cpu_topology  # noqa: E402 - needs SCRIPTS_DIR on the path first
 import matrix  # noqa: E402
+
+
+def sanitize_display_text(text):
+    """Remove hyphens and dashes from rendered prose while preserving inline code spans."""
+    if not text:
+        return ""
+    parts = re.split(r"(`[^`]*`)", text)
+    cleaned = []
+    for idx, part in enumerate(parts):
+        if idx % 2 == 1:
+            # Normalize en dashes inside numeric range spans (e.g. `1.11–1.46×`) without touching flags.
+            if "–" in part:
+                part = part.replace("–", " to ")
+            cleaned.append(part)
+            continue
+        s = part
+        s = re.sub(r"\b(\d+)-D\b", r"\1D", s)
+        s = re.sub(r"\bx86-64\b", "x86 64", s)
+        s = re.sub(r"\bpre-(?=$)", "before ", s)
+        # Protect version identifiers like clang-2100.4.1.1 as inline code before stripping word hyphens.
+        placeholders = []
+        def _stash(match):
+            placeholders.append(f"`{match.group(1)}`")
+            return f"\x00CODE{len(placeholders) - 1}\x00"
+        s = re.sub(r"\b(clang-[0-9][0-9.\-]*)\b", _stash, s)
+        s = re.sub(r"(\d+(?:\.\d+)?)\s*–\s*(\d+(?:\.\d+)?)", r"\1 to \2", s)
+        s = s.replace("—", ", ").replace("–", " to ")
+        s = re.sub(r"(?<=\w)-(?=\w)", " ", s)
+        for p_idx, token in enumerate(placeholders):
+            s = s.replace(f"\x00CODE{p_idx}\x00", token)
+        s = re.sub(r"\s+,", ",", s)
+        s = re.sub(r" {2,}", " ", s)
+        cleaned.append(s)
+    return "".join(cleaned).strip()
+
+
+def sanitize_note(note):
+    """Turn a snapshot note into a plain prose paragraph without bold label prefixes or hyphens."""
+    text = re.sub(r"^\*\*([^*]+)\*\*\s*:\s*", lambda m: m.group(1) + ": ", note.strip())
+    text = sanitize_display_text(text)
+    if text.startswith("Single threaded: "):
+        text = "On 1 thread, Apple M3 Pro is " + text[len("Single threaded: "):]
+    elif text.startswith("6 threaded: "):
+        text = "At 6 threads, Apple M3 Pro is " + text[len("6 threaded: "):]
+    elif text.startswith("macOS OpenMP runtime note: "):
+        text = text[len("macOS OpenMP runtime note: "):]
+    return text
 
 
 def load_cells_by_key(cells_dir):
@@ -135,7 +183,7 @@ def local_snapshot_from_cells(cells_dir, snap_id="local", label=None, short_labe
     cpu = cpu_description()
     if sys.platform == "darwin":
         flags = (
-            "`-O3` (default Release, IEEE-safe), OpenMP (`-Xclang -fopenmp`), "
+            "`-O3` (default Release, IEEE safe), OpenMP (`-Xclang -fopenmp`), "
             "`KMP_BLOCKTIME=200` (Darwin parity with Linux active spin; no `taskset` on macOS)"
         )
         machine = f"{cpu}, {cpu_topology.description()}"
@@ -167,7 +215,7 @@ def load_snapshots(snapshots_dir):
 
 def fmt(value):
     if value is None:
-        return "—"
+        return "·"
     if value >= 100:
         return f"{value:.0f}"
     if value >= 10:
@@ -177,7 +225,7 @@ def fmt(value):
 
 def fmt_speedup(base_ms, other_ms):
     if base_ms is None or other_ms is None or other_ms <= 0:
-        return "—"
+        return "·"
     return f"{base_ms / other_ms:.2f}×"
 
 
@@ -201,12 +249,12 @@ def main_table(snapshots, snap_maps, dim, threads, n_values, algorithms):
 
     # Multi-machine comparison (at n = 10000): one column per machine + speedup vs baseline for each extra machine.
     n = n_values[0]
-    base_short = snapshots[0]["short_label"]
+    base_short = sanitize_display_text(snapshots[0]["short_label"])
     headers = ["workload"]
     for s in snapshots:
-        headers.append(f"{s['label']} (ms)")
+        headers.append(f"{sanitize_display_text(s['label'])} (ms)")
     for s in snapshots[1:]:
-        headers.append(f"{s['short_label']} vs {base_short}")
+        headers.append(f"{sanitize_display_text(s['short_label'])} vs {base_short}")
     lines = ["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers)]
     for algorithm in algorithms:
         ks = matrix.KS if algorithm in matrix.K_DEPENDENT else [0]
@@ -231,12 +279,13 @@ def capped_table(snapshots, snap_maps, threads):
             lines.append(f"| {dim} | {fmt(single)} | {fmt(medoids)} |")
         return "\n".join(lines)
 
+    base_short = sanitize_display_text(snapshots[0]["short_label"])
     headers = ["dim"]
     for algo_lbl in ("mst_single k=2", "kmedoids"):
         for s in snapshots:
-            headers.append(f"{algo_lbl} — {s['short_label']} (ms)")
+            headers.append(f"{algo_lbl}, {sanitize_display_text(s['short_label'])} (ms)")
         for s in snapshots[1:]:
-            headers.append(f"{algo_lbl} {s['short_label']} vs {snapshots[0]['short_label']}")
+            headers.append(f"{algo_lbl} {sanitize_display_text(s['short_label'])} vs {base_short}")
     lines = ["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers)]
     for dim in matrix.DIMS:
         row = [str(dim)]
@@ -282,7 +331,17 @@ def key_short(key):
     algo, k, dim, n, _ = key
     lbl = f"{algo} k={k}" if k else algo
     suffix = f", n={n}" if n != matrix.SIZES[0] else ""
-    return f"{dim}-D `{lbl}`{suffix}"
+    return f"{dim}D `{lbl}`{suffix}"
+
+
+def format_plain_date(iso_date):
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    parts = str(iso_date).split("-")
+    if len(parts) == 3 and all(p.isdigit() for p in parts):
+        y, m, d = int(parts[0]), int(parts[1]), int(parts[2])
+        if 1 <= m <= 12:
+            return f"{d} {months[m - 1]} {y}"
+    return sanitize_display_text(iso_date)
 
 
 def render_markdown(snapshots):
@@ -291,73 +350,90 @@ def render_markdown(snapshots):
     lines.append("# FFCL benchmark")
     lines.append("")
     lines.append(
-        "FFCL alone, in milliseconds. Every number is a pure function of the cell files under "
-        "`benchmark/bin/results/cells/` and the committed per-machine snapshots under "
-        "`benchmark/snapshots/`; `benchmark/scripts/make_tables.py` renders this document from them "
-        "without hand-editing. The cross-library comparison lives in "
-        "[`benchmark_references/README.md`](../benchmark_references/README.md)."
+        "These tables record standalone FFCL runtimes in milliseconds across 190 cells from "
+        "committed snapshots under `benchmark/snapshots/` and local runs under "
+        "`benchmark/bin/results/cells/`. Cross library comparisons against eight reference "
+        "implementations are in "
+        "[`benchmark_references/README.md`](../benchmark_references/README.md) (Linux x86 64), "
+        "[`benchmark_references/apple_m3_pro_macos.md`](../benchmark_references/apple_m3_pro_macos.md) "
+        "(Apple M3 Pro), and "
+        "[`benchmark_references/apple_m3_pro_robotics_scale.md`](../benchmark_references/apple_m3_pro_robotics_scale.md) "
+        "(3D LiDAR and 250k scaling)."
     )
     lines.append("")
-    lines.append("## How to read this")
+    lines.append("## Setup and protocol")
     lines.append("")
     if len(snapshots) == 1:
         s = snapshots[0]
-        lines.append(f"- **Machine**: {s['machine']}.")
-        lines.append(f"- **OS / Compiler**: {s['os']}; {s['compiler']}.")
-        lines.append(f"- **Flags / Threading**: {s['flags']}.")
+        lines.append("| setting | value |")
+        lines.append("|---|---|")
+        lines.append(f"| machine | {sanitize_display_text(s['machine'])} |")
+        lines.append(f"| OS | {sanitize_display_text(s['os'])} |")
+        lines.append(f"| compiler | {sanitize_display_text(s['compiler'])} |")
+        lines.append(f"| flags and threading | {sanitize_display_text(s['flags'])} |")
+        lines.append(f"| date | {format_plain_date(s['date'])} |")
+        lines.append("")
     else:
         lines.append("### Machines")
         lines.append("")
-        lines.append("| machine | CPU & topology | OS | compiler & runtime | build / threading flags | date |")
+        lines.append("| machine | CPU and topology | OS | compiler and runtime | build and threading flags | date |")
         lines.append("|---|---|---|---|---|---|")
         for s in snapshots:
             lines.append(
-                f"| **{s['label']}** | {s['machine']} | {s['os']} | {s['compiler']} | {s['flags']} | {s['date']} |"
+                f"| {sanitize_display_text(s['label'])} "
+                f"| {sanitize_display_text(s['machine'])} "
+                f"| {sanitize_display_text(s['os'])} "
+                f"| {sanitize_display_text(s['compiler'])} "
+                f"| {sanitize_display_text(s['flags'])} "
+                f"| {format_plain_date(s['date'])} |"
             )
         lines.append("")
 
     lines.append(
-        "- **Timing**: each workload runs 3 times per dataset; a table cell is the geometric mean over "
-        "the 7 datasets of the per-dataset mean, in **ms**. Only the mean is shown. A multi-thread cell "
-        "is the best of 3 whole runs, ranked by median."
+        "Each workload runs 3 times per dataset across the 7 synthetic sets generated by "
+        "`MakeClusteringDatasets.py`, with 10 000 samples each at 1, 2, 3, 4, and 10 features "
+        "(`kmedoids` and single tree MST run at a 5 000 sample cap). Every table cell reports the "
+        "geometric mean in milliseconds over the 7 per dataset means; multi threaded cells take the "
+        "best of 3 full runs ranked by median. The KDTree leaf size is `max(16, sqrt(n)/3)`, which "
+        "gives 33 at 10 000 samples and 23 at 5 000 samples."
     )
+    lines.append("")
     lines.append(
-        "- **Datasets**: the 7 generated sets of `MakeClusteringDatasets.py`, 10 000 samples each, at "
-        "1, 2, 3, 4 and 10 features. `kmedoids` and the single-tree MST are capped at 5 000 samples."
-    )
-    lines.append(
-        "- **Leaf size**: `max(16, sqrt(n)/3)` — 33 at 10 000 samples and 23 at the 5 000-sample cap."
-    )
-    lines.append(
-        "- **Threads**: 1 and 6. On Linux, pinned with `taskset` to one hardware thread per physical core "
-        "(`OMP_NUM_THREADS=N OMP_PROC_BIND=true OMP_PLACES=cores`). On macOS, userland `taskset` pinning "
-        "is unavailable; `bench_env.sh` sets `KMP_BLOCKTIME=200` so Homebrew `libomp` (which defaults to "
-        "`0 ms` on Darwin and otherwise puts worker threads to sleep after every parallel region) matches "
-        "Linux OpenMP's active wait window."
+        "Every configuration runs at 1 and 6 threads. On Linux, `taskset` pins one hardware thread "
+        "per physical core with `OMP_NUM_THREADS=N OMP_PROC_BIND=true OMP_PLACES=cores`. macOS does "
+        "not expose userland `taskset` core pinning, so `bench_env.sh` sets `KMP_BLOCKTIME=200` to "
+        "keep Homebrew `libomp` worker threads spinning between parallel regions instead of sleeping "
+        "immediately at its Darwin default of `0 ms`."
     )
     if len(snapshots) > 1:
+        lines.append("")
         lines.append(
-            "- **Speedup column (`> 1×` means faster than baseline)**: `baseline_ms ÷ machine_ms`. "
-            "Note that the original Intel i5-9600KF snapshot (`0689feb`, 2026-12-06) was captured under the "
-            "former `-Ofast -march=native` default before `4eceff8` switched Release to IEEE-safe `-O3`; "
-            "the Apple M3 Pro snapshot runs under the current `-O3` default (no `-ffast-math`, no `-mcpu=native`). "
-            "See *What the flags cost* in the root `README.md` — `-Ofast` mostly affects KMeans (+34–53%)."
+            f"Speedup columns divide `baseline_ms` by `machine_ms`, so values above 1× mean faster "
+            f"than the baseline. The Intel Core i5 9600KF snapshot (`0689feb`, {format_plain_date(snapshots[0]['date'])}) was "
+            f"captured under the earlier `-Ofast -march=native` default before `4eceff8` switched "
+            f"Release builds to IEEE safe `-O3`; the Apple M3 Pro snapshot uses the current `-O3` "
+            f"default without `-ffast-math` or `-mcpu=native`. Under `-Ofast`, KMeans changes most "
+            f"(+34% to 53%; see [What the flags cost](../README.md#what-the-flags-cost)). Raw per "
+            f"dataset cell files under `benchmark/bin/results/cells/` stay gitignored; committed "
+            f"summaries under `benchmark/snapshots/*.json` keep the tables reproducible as new "
+            f"machines are added."
         )
-    lines.append(
-        "- **Snapshots, not build artefacts.** The raw per-dataset cell files under "
-        "`benchmark/bin/results/cells/` are gitignored; committed per-machine summaries live under "
-        "`benchmark/snapshots/*.json` so this document can be regenerated deterministically and new "
-        "machines can be added alongside existing ones without overwriting them."
-    )
+    else:
+        lines.append("")
+        lines.append(
+            "Raw per dataset cell files under `benchmark/bin/results/cells/` stay gitignored while "
+            "committed summaries under `benchmark/snapshots/*.json` allow deterministic regeneration."
+        )
     lines.append("")
 
     if len(snapshots) > 1:
-        lines.append("## Cross-platform summary")
+        lines.append("## Cross platform summary")
         lines.append("")
-        base = snapshots[0]
+        base_label = sanitize_display_text(snapshots[0]["label"])
         for idx, s in enumerate(snapshots[1:], start=1):
             stats = summarize_vs_baseline(snap_maps[0], snap_maps[idx])
-            lines.append(f"### {s['label']} vs {base['label']}")
+            s_label = sanitize_display_text(s["label"])
+            lines.append(f"### {s_label} vs {base_label}")
             lines.append("")
             lines.append("| threads | faster cells | geometric mean speedup | median speedup | min | max |")
             lines.append("|---|---|---|---|---|---|")
@@ -372,42 +448,48 @@ def render_markdown(snapshots):
                     f"{st['max'][0]:.2f}× ({key_short(st['max'][1])}) |"
                 )
             lines.append("")
+            if s.get("id") == "apple-m3-pro-macos-arm64":
+                lines.append(
+                    "![FFCL cross platform speedup on Apple M3 Pro versus Intel Core i5 9600KF]"
+                    "(../docs/figures/fig_02_cross_platform_speedup.svg)"
+                )
+                lines.append("")
             for note in s.get("notes") or []:
-                lines.append(f"- {note}")
-            if s.get("notes"):
+                lines.append(sanitize_note(note))
                 lines.append("")
 
     lines.append("## What each row times")
     lines.append("")
     lines.append(
-        "Every row is cumulative: it is timed **from the raw dataset to the algorithm's result**, not "
-        "from an intermediate stage. The two exceptions are the query rows, which measure operations "
-        "on an already-built tree and therefore exclude the build."
+        "Every row is cumulative and measures wall time from the raw input array to the algorithm "
+        "result, except `knn` and `radius`, which time queries against a prebuilt tree and exclude "
+        "construction."
     )
     lines.append("")
-    lines.append("| row | what the timed region includes |")
+    lines.append("| row | timed region |")
     lines.append("|---|---|")
-    lines.append("| `build` | KD-tree construction |")
-    lines.append("| `knn`, `radius` | query only, 1 000 queries against a pre-built tree (the stated exception) |")
+    lines.append("| `build` | KDTree construction |")
+    lines.append("| `knn`, `radius` | query only, 1 000 queries against a prebuilt tree |")
     lines.append("| `dbscan` | index build + clustering |")
     lines.append("| `mst k` | index build + core distances + Borůvka (dual tree) |")
     lines.append("| `mst_single k` | index build + core distances + Borůvka (single tree) |")
-    lines.append("| `dendrogram k` | build + core distances + Borůvka + single-linkage tree |")
+    lines.append("| `dendrogram k` | build + core distances + Borůvka + single linkage tree |")
     lines.append("| `condensed k` | all of the above + condensed tree |")
     lines.append("| `hdbscan k` | all of the above + flat cluster extraction |")
-    lines.append("| `kmeans`, `kmedoids` | from the raw samples, no tree |")
+    lines.append("| `kmeans`, `kmedoids` | raw samples directly, no tree |")
     lines.append("")
     lines.append(
-        "`k` is the mutual-reachability k (FFCL's `k_nearest_neighbors`); the kNN and radius rows stay "
-        "at k = 2. DBSCAN uses radius 0.5 and `min_samples` = 4, which matches the references' "
-        "`min_pts` = 5 because FFCL's core test is strictly `size() > min_samples` and its buffer "
-        "includes the query sample. HDBSCAN uses `min_cluster_size` = 20."
+        "`k` is the mutual reachability parameter (`k_nearest_neighbors` in FFCL). `knn` runs at "
+        "`k = 2`, and `radius` searches at radius `0.5`. DBSCAN uses radius `0.5` and "
+        "`min_samples = 4`, matching the reference libraries' `min_pts = 5` because FFCL tests "
+        "`size() > min_samples` with the query sample included in the buffer. HDBSCAN uses "
+        "`min_cluster_size = 20`."
     )
     lines.append("")
 
     main_algorithms = [a for a in matrix.ROW_ORDER if a not in matrix.CAP_ALGORITHMS]
     for dim in matrix.DIMS:
-        lines.append(f"## {dim}-D")
+        lines.append(f"## {dim}D")
         lines.append("")
         for threads in matrix.THREADS:
             lines.append(f"### {threads} thread{'s' if threads > 1 else ''}")
@@ -418,8 +500,8 @@ def render_markdown(snapshots):
     lines.append("## Capped rows, 5 000 samples")
     lines.append("")
     lines.append(
-        "The single-tree MST is quadratic in the sample count and KMedoids builds a full distance matrix, "
-        "so both are measured at 5 000 samples only. The single-tree MST is at k = 2."
+        "Single tree MST scales quadratically with sample count and KMedoids builds a full pairwise "
+        "distance matrix, so both run at 5 000 samples only (with `k = 2` for `mst_single`)."
     )
     lines.append("")
     for threads in matrix.THREADS:
@@ -427,16 +509,6 @@ def render_markdown(snapshots):
         lines.append("")
         lines.append(capped_table(snapshots, snap_maps, threads))
         lines.append("")
-
-    lines.append("## What this replaced")
-    lines.append("")
-    lines.append(
-        "The old `ffcl_benchmark all` mode and the `BoruvkasRunner` ad-hoc driver were removed. `all` "
-        "re-ran every workload in one process and wrote a single `ffcl.json`, so one slow row could "
-        "not be re-measured without redoing the rest; `BoruvkasRunner` only existed to feed a "
-        "comparison script that is gone. The per-cell CLI replaces both: one key, one file."
-    )
-    lines.append("")
 
     lines.append("## Reproducing")
     lines.append("")
@@ -474,8 +546,8 @@ def render_markdown(snapshots):
     lines.append("```")
     lines.append("")
     lines.append(
-        "The key is `<library>__<algorithm>__k<k>__d<dim>__n<samples>__t<threads>__leaf<leaf>`. The "
-        "file it writes is `benchmark/bin/results/cells/<key>.json`."
+        "The key format is `<library>__<algorithm>__k<k>__d<dim>__n<samples>__t<threads>__leaf<leaf>`, "
+        "written to `benchmark/bin/results/cells/<key>.json`."
     )
     lines.append("")
     return "\n".join(lines)

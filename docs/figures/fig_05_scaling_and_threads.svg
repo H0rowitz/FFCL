@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="446" viewBox="0 0 840 446" role="img" aria-label="3D DBSCAN scaling from 10k to 250k samples and Apple M3 Pro 5P plus 6E thread scaling on 65k KITTI">
+  <style>
+    text { dominant-baseline: alphabetic; }
+  </style>
+  <rect x="0.00" y="0.00" width="840.00" height="446.00" fill="#f3f2ed" />
+  <rect x="0.00" y="3.00" width="840.00" height="55.00" fill="#eae8e0" />
+  <rect x="0.00" y="0.00" width="840.00" height="3.00" fill="#191919" />
+  <line x1="0.00" y1="58.00" x2="840.00" y2="58.00" stroke="#191919" stroke-width="1.25" />
+  <text x="20.00" y="22.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#c94a1c" letter-spacing="1.00">FIG 05 | SCALING &amp; CORE TOPOLOGY</text>
+  <text x="20.00" y="45.00" font-family="&quot;Archivo&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="16.5" font-weight="800" fill="#191919" letter-spacing="-0.20">3D DBSCAN Scaling (10k to 250k) &amp; M3 Pro 5P + 6E Thread Sweep</text>
+  <text x="820.00" y="22.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.0" font-weight="600" fill="#4f4e48" text-anchor="end" letter-spacing="0.50">6t SYNTHETIC 3D | 65k KITTI NO GROUND</text>
+  <text x="820.00" y="42.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.0" font-weight="500" fill="#6a6860" text-anchor="end" letter-spacing="0.40">SHEET 05 OF 05 | LOG LATENCY AXES</text>
+  <line x1="0.00" y1="422.00" x2="840.00" y2="422.00" stroke="#ada99d" stroke-width="1.00" />
+  <text x="20.00" y="437.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500" fill="#6a6860">Left: 6t synthetic 3D (fixed r = 0.50 m solid; constant density dashed) | Right: 64 598 pt KITTI no ground | † MST only</text>
+  <text x="820.00" y="437.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="600" fill="#4f4e48" text-anchor="end">SOURCE: robotics snapshot</text>
+  <text x="20.00" y="79.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.0" font-weight="700" fill="#191919" letter-spacing="0.30">A | 3D DBSCAN SCALING (10k TO 250k · 6t · LOG LOG)</text>
+  <line x1="20.00" y1="92.00" x2="34.00" y2="92.00" stroke="#c94a1c" stroke-width="2.10" />
+  <text x="38.00" y="95.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="700" fill="#b53e13">ffcl</text>
+  <line x1="74.00" y1="92.00" x2="88.00" y2="92.00" stroke="#191919" stroke-width="1.80" />
+  <text x="92.00" y="95.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="600" fill="#191919">pdbscan</text>
+  <line x1="146.00" y1="92.00" x2="160.00" y2="92.00" stroke="#8a6823" stroke-width="1.80" />
+  <text x="164.00" y="95.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="600" fill="#8a6823">arborx</text>
+  <line x1="212.00" y1="92.00" x2="226.00" y2="92.00" stroke="#1e4a5f" stroke-width="1.80" />
+  <text x="230.00" y="95.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="600" fill="#1e4a5f">clustering</text>
+  <line x1="20.00" y1="106.00" x2="36.00" y2="106.00" stroke="#191919" stroke-width="1.80" />
+  <text x="41.00" y="109.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.9" font-weight="600" fill="#4f4e48">solid = fixed radius 0.50 m</text>
+  <line x1="208.00" y1="106.00" x2="224.00" y2="106.00" stroke="#191919" stroke-width="1.60" stroke-dasharray="4 2" />
+  <text x="229.00" y="109.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.9" font-weight="600" fill="#4f4e48">dashed = const density (cd)</text>
+  <rect x="62.00" y="120.00" width="342.00" height="260.00" fill="#faf9f5" stroke="#191919" stroke-width="1.25" />
+  <line x1="77.11" y1="120.00" x2="77.11" y2="380.00" stroke="#d4d1c7" stroke-width="1.00" />
+  <line x1="77.11" y1="380.00" x2="77.11" y2="384.00" stroke="#191919" stroke-width="1.00" />
+  <text x="77.11" y="395.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="600" fill="#191919" text-anchor="middle">10k</text>
+  <line x1="186.07" y1="120.00" x2="186.07" y2="380.00" stroke="#d4d1c7" stroke-width="1.00" />
+  <line x1="186.07" y1="380.00" x2="186.07" y2="384.00" stroke="#191919" stroke-width="1.00" />
+  <text x="186.07" y="395.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="600" fill="#191919" text-anchor="middle">50k</text>
+  <line x1="233.00" y1="120.00" x2="233.00" y2="380.00" stroke="#d4d1c7" stroke-width="1.00" />
+  <line x1="233.00" y1="380.00" x2="233.00" y2="384.00" stroke="#191919" stroke-width="1.00" />
+  <text x="233.00" y="395.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="600" fill="#191919" text-anchor="middle">100k</text>
+  <line x1="295.04" y1="120.00" x2="295.04" y2="380.00" stroke="#d4d1c7" stroke-width="1.00" />
+  <line x1="295.04" y1="380.00" x2="295.04" y2="384.00" stroke="#191919" stroke-width="1.00" />
+  <text x="295.04" y="395.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="600" fill="#191919" text-anchor="middle">250k</text>
+  <text x="211.00" y="408.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#6a6860" text-anchor="middle">point count n (log10)</text>
+  <line x1="62.00" y1="380.00" x2="404.00" y2="380.00" stroke="#d4d1c7" stroke-width="1.00" />
+  <text x="56.00" y="383.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#4f4e48" text-anchor="end">1</text>
+  <line x1="62.00" y1="316.12" x2="404.00" y2="316.12" stroke="#d4d1c7" stroke-width="1.00" />
+  <text x="56.00" y="319.12" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#4f4e48" text-anchor="end">5</text>
+  <line x1="62.00" y1="288.61" x2="404.00" y2="288.61" stroke="#d4d1c7" stroke-width="1.00" />
+  <text x="56.00" y="291.61" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#4f4e48" text-anchor="end">10</text>
+  <line x1="62.00" y1="224.74" x2="404.00" y2="224.74" stroke="#d4d1c7" stroke-width="1.00" />
+  <text x="56.00" y="227.74" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#4f4e48" text-anchor="end">50</text>
+  <line x1="62.00" y1="197.23" x2="404.00" y2="197.23" stroke="#d4d1c7" stroke-width="1.00" />
+  <text x="56.00" y="200.23" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#4f4e48" text-anchor="end">100</text>
+  <line x1="62.00" y1="133.35" x2="404.00" y2="133.35" stroke="#d4d1c7" stroke-width="1.00" />
+  <text x="56.00" y="136.35" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#4f4e48" text-anchor="end">500</text>
+  <text x="24.00" y="250.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="600" fill="#4f4e48" text-anchor="middle" transform="rotate(-90.0 24.00 250.00)">p50 latency (ms, log10)</text>
+  <polyline points="77.11,361.02 186.07,275.82 233.00,247.71 295.04,197.84" fill="none" stroke="#c94a1c" stroke-width="1.65" stroke-linejoin="miter" stroke-linecap="square" stroke-dasharray="5 3" />
+  <rect x="74.11" y="358.02" width="6.00" height="6.00" fill="#faf9f5" stroke="#c94a1c" stroke-width="1.50" />
+  <rect x="183.07" y="272.82" width="6.00" height="6.00" fill="#faf9f5" stroke="#c94a1c" stroke-width="1.50" />
+  <rect x="230.00" y="244.71" width="6.00" height="6.00" fill="#faf9f5" stroke="#c94a1c" stroke-width="1.50" />
+  <rect x="292.04" y="194.84" width="6.00" height="6.00" fill="#faf9f5" stroke="#c94a1c" stroke-width="1.50" />
+  <polyline points="77.11,334.98 186.07,272.04 233.00,244.35 295.04,206.19" fill="none" stroke="#191919" stroke-width="1.65" stroke-linejoin="miter" stroke-linecap="square" stroke-dasharray="5 3" />
+  <circle cx="77.11" cy="334.98" r="3.00" fill="#faf9f5" stroke="#191919" stroke-width="1.50" />
+  <circle cx="186.07" cy="272.04" r="3.00" fill="#faf9f5" stroke="#191919" stroke-width="1.50" />
+  <circle cx="233.00" cy="244.35" r="3.00" fill="#faf9f5" stroke="#191919" stroke-width="1.50" />
+  <circle cx="295.04" cy="206.19" r="3.00" fill="#faf9f5" stroke="#191919" stroke-width="1.50" />
+  <polyline points="77.11,339.22 186.07,244.36 233.00,197.71 295.04,142.58" fill="none" stroke="#1e4a5f" stroke-width="1.75" stroke-linejoin="miter" stroke-linecap="square" />
+  <polygon points="77.11,335.22 81.11,339.22 77.11,343.22 73.11,339.22" fill="#1e4a5f" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="186.07,240.36 190.07,244.36 186.07,248.36 182.07,244.36" fill="#1e4a5f" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="233.00,193.71 237.00,197.71 233.00,201.71 229.00,197.71" fill="#1e4a5f" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="295.04,138.58 299.04,142.58 295.04,146.58 291.04,142.58" fill="#1e4a5f" stroke="#faf9f5" stroke-width="0.75" />
+  <polyline points="77.11,306.08 186.07,240.25 233.00,219.33 295.04,189.26" fill="none" stroke="#8a6823" stroke-width="1.75" stroke-linejoin="miter" stroke-linecap="square" />
+  <polygon points="77.11,302.08 81.11,309.48 73.11,309.48" fill="#8a6823" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="186.07,236.25 190.07,243.65 182.07,243.65" fill="#8a6823" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="233.00,215.33 237.00,222.73 229.00,222.73" fill="#8a6823" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="295.04,185.26 299.04,192.66 291.04,192.66" fill="#8a6823" stroke="#faf9f5" stroke-width="0.75" />
+  <polyline points="77.11,333.85 186.07,283.00 233.00,263.26 295.04,242.06" fill="none" stroke="#191919" stroke-width="1.85" stroke-linejoin="miter" stroke-linecap="square" />
+  <circle cx="77.11" cy="333.85" r="3.20" fill="#191919" stroke="#faf9f5" stroke-width="0.75" />
+  <circle cx="186.07" cy="283.00" r="3.20" fill="#191919" stroke="#faf9f5" stroke-width="0.75" />
+  <circle cx="233.00" cy="263.26" r="3.20" fill="#191919" stroke="#faf9f5" stroke-width="0.75" />
+  <circle cx="295.04" cy="242.06" r="3.20" fill="#191919" stroke="#faf9f5" stroke-width="0.75" />
+  <polyline points="77.11,347.29 186.07,296.21 233.00,260.04 295.04,249.91" fill="none" stroke="#c94a1c" stroke-width="2.35" stroke-linejoin="miter" stroke-linecap="square" />
+  <rect x="73.91" y="344.09" width="6.40" height="6.40" fill="#c94a1c" stroke="#faf9f5" stroke-width="0.75" />
+  <rect x="182.87" y="293.01" width="6.40" height="6.40" fill="#c94a1c" stroke="#faf9f5" stroke-width="0.75" />
+  <rect x="229.80" y="256.84" width="6.40" height="6.40" fill="#c94a1c" stroke="#faf9f5" stroke-width="0.75" />
+  <rect x="291.84" y="246.71" width="6.40" height="6.40" fill="#c94a1c" stroke="#faf9f5" stroke-width="0.75" />
+  <line x1="299.04" y1="142.58" x2="304.04" y2="140.50" stroke="#1e4a5f" stroke-width="0.85" stroke-dasharray="2 2" />
+  <text x="307.04" y="143.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.9" font-weight="700" fill="#1e4a5f">396 ms (14.9× FFCL)</text>
+  <line x1="299.04" y1="189.26" x2="304.04" y2="169.50" stroke="#8a6823" stroke-width="0.85" stroke-dasharray="2 2" />
+  <text x="307.04" y="172.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.9" font-weight="600" fill="#8a6823">122 ms</text>
+  <line x1="299.04" y1="197.84" x2="304.04" y2="189.50" stroke="#b53e13" stroke-width="0.85" stroke-dasharray="2 2" />
+  <text x="307.04" y="192.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.9" font-weight="700" fill="#b53e13">98.5 ms cd</text>
+  <line x1="299.04" y1="206.19" x2="304.04" y2="209.50" stroke="#191919" stroke-width="0.85" stroke-dasharray="2 2" />
+  <text x="307.04" y="212.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.9" font-weight="600" fill="#191919">79.8 ms cd</text>
+  <line x1="299.04" y1="242.06" x2="304.04" y2="235.50" stroke="#191919" stroke-width="0.85" stroke-dasharray="2 2" />
+  <text x="307.04" y="238.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.9" font-weight="600" fill="#191919">32.3 ms</text>
+  <line x1="299.04" y1="249.91" x2="304.04" y2="255.50" stroke="#b53e13" stroke-width="0.85" stroke-dasharray="2 2" />
+  <text x="307.04" y="258.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.9" font-weight="700" fill="#b53e13">26.5 ms</text>
+  <rect x="194.00" y="340.00" width="200.00" height="32.00" fill="#eae8e0" stroke="#ada99d" stroke-width="1.00" />
+  <text x="201.00" y="353.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.6" font-weight="700" fill="#191919" letter-spacing="0.30">250k CONST DENSITY CROSSING</text>
+  <text x="201.00" y="366.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="600" fill="#4f4e48">pdbscan 79.8 ms vs ffcl 98.5 ms</text>
+  <rect x="62.00" y="120.00" width="342.00" height="260.00" fill="none" stroke="#191919" stroke-width="1.25" />
+  <text x="434.00" y="79.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.0" font-weight="700" fill="#191919" letter-spacing="0.30">B | M3 PRO 5P + 6E THREAD SWEEP (65k KITTI)</text>
+  <line x1="434.00" y1="92.00" x2="448.00" y2="92.00" stroke="#c94a1c" stroke-width="2.20" />
+  <text x="452.00" y="95.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="700" fill="#b53e13">ffcl HDB</text>
+  <line x1="506.00" y1="92.00" x2="520.00" y2="92.00" stroke="#1e4a5f" stroke-width="1.80" />
+  <text x="524.00" y="95.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="600" fill="#1e4a5f">clust HDB</text>
+  <line x1="586.00" y1="92.00" x2="600.00" y2="92.00" stroke="#6a6860" stroke-width="1.80" stroke-dasharray="4 2" />
+  <text x="604.00" y="95.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="600" fill="#6a6860">wangyiqiu† MST</text>
+  <line x1="702.00" y1="92.00" x2="716.00" y2="92.00" stroke="#8a6823" stroke-width="1.80" stroke-dasharray="4 2" />
+  <text x="720.00" y="95.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="600" fill="#8a6823">arborx† MST</text>
+  <line x1="434.00" y1="106.00" x2="448.00" y2="106.00" stroke="#c94a1c" stroke-width="2.00" />
+  <rect x="438.40" y="103.40" width="5.20" height="5.20" fill="#faf9f5" stroke="#c94a1c" stroke-width="1.50" />
+  <text x="452.00" y="109.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="700" fill="#b53e13">ffcl DBSCAN</text>
+  <line x1="534.00" y1="106.00" x2="548.00" y2="106.00" stroke="#191919" stroke-width="1.80" />
+  <circle cx="541.00" cy="106.00" r="2.60" fill="#191919" stroke="#faf9f5" stroke-width="0.75" />
+  <text x="552.00" y="109.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="600" fill="#191919">pdbscan DBSCAN</text>
+  <rect x="474.00" y="120.00" width="346.00" height="260.00" fill="#faf9f5" stroke="#191919" stroke-width="1.25" />
+  <rect x="598.79" y="120.75" width="220.46" height="258.50" fill="#f4e6df" fill-opacity="0.72" />
+  <line x1="485.34" y1="120.00" x2="485.34" y2="380.00" stroke="#d4d1c7" stroke-width="0.90" />
+  <line x1="485.34" y1="380.00" x2="485.34" y2="384.00" stroke="#191919" stroke-width="1.00" />
+  <text x="485.34" y="395.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="500" fill="#191919" text-anchor="middle">1</text>
+  <line x1="513.70" y1="120.00" x2="513.70" y2="380.00" stroke="#d4d1c7" stroke-width="0.90" />
+  <line x1="513.70" y1="380.00" x2="513.70" y2="384.00" stroke="#191919" stroke-width="1.00" />
+  <text x="513.70" y="395.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="500" fill="#191919" text-anchor="middle">2</text>
+  <line x1="570.43" y1="120.00" x2="570.43" y2="380.00" stroke="#d4d1c7" stroke-width="0.90" />
+  <line x1="570.43" y1="380.00" x2="570.43" y2="384.00" stroke="#191919" stroke-width="1.00" />
+  <text x="570.43" y="395.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="500" fill="#191919" text-anchor="middle">4</text>
+  <line x1="598.79" y1="380.00" x2="598.79" y2="384.00" stroke="#191919" stroke-width="1.00" />
+  <text x="598.79" y="395.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="700" fill="#b53e13" text-anchor="middle">5</text>
+  <line x1="627.15" y1="120.00" x2="627.15" y2="380.00" stroke="#d4d1c7" stroke-width="0.90" />
+  <line x1="627.15" y1="380.00" x2="627.15" y2="384.00" stroke="#191919" stroke-width="1.00" />
+  <text x="627.15" y="395.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="500" fill="#191919" text-anchor="middle">6</text>
+  <line x1="683.87" y1="120.00" x2="683.87" y2="380.00" stroke="#d4d1c7" stroke-width="0.90" />
+  <line x1="683.87" y1="380.00" x2="683.87" y2="384.00" stroke="#191919" stroke-width="1.00" />
+  <text x="683.87" y="395.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="500" fill="#191919" text-anchor="middle">8</text>
+  <line x1="740.59" y1="120.00" x2="740.59" y2="380.00" stroke="#d4d1c7" stroke-width="0.90" />
+  <line x1="740.59" y1="380.00" x2="740.59" y2="384.00" stroke="#191919" stroke-width="1.00" />
+  <text x="740.59" y="395.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="500" fill="#191919" text-anchor="middle">10</text>
+  <text x="627.00" y="408.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#6a6860" text-anchor="middle">hardware threads (5 P cores + 6 E cores)</text>
+  <line x1="474.00" y1="339.80" x2="820.00" y2="339.80" stroke="#d4d1c7" stroke-width="1.00" />
+  <text x="468.00" y="342.80" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#4f4e48" text-anchor="end">5</text>
+  <line x1="474.00" y1="309.40" x2="820.00" y2="309.40" stroke="#d4d1c7" stroke-width="1.00" />
+  <text x="468.00" y="312.40" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#4f4e48" text-anchor="end">10</text>
+  <line x1="474.00" y1="238.80" x2="820.00" y2="238.80" stroke="#d4d1c7" stroke-width="1.00" />
+  <text x="468.00" y="241.80" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#4f4e48" text-anchor="end">50</text>
+  <line x1="474.00" y1="208.39" x2="820.00" y2="208.39" stroke="#d4d1c7" stroke-width="1.00" />
+  <text x="468.00" y="211.39" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#4f4e48" text-anchor="end">100</text>
+  <line x1="474.00" y1="137.79" x2="820.00" y2="137.79" stroke="#d4d1c7" stroke-width="1.00" />
+  <text x="468.00" y="140.79" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#4f4e48" text-anchor="end">500</text>
+  <line x1="598.79" y1="120.00" x2="598.79" y2="380.00" stroke="#c94a1c" stroke-width="1.50" stroke-dasharray="4 2" />
+  <line x1="595.79" y1="123.00" x2="601.79" y2="117.00" stroke="#c94a1c" stroke-width="1.60" />
+  <text x="593.79" y="133.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="700" fill="#b53e13" text-anchor="end" letter-spacing="0.40">5 P CORES</text>
+  <text x="813.00" y="133.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="700" fill="#b53e13" text-anchor="end" letter-spacing="0.40">+6 E CORES (t &gt; 5)</text>
+  <polyline points="485.34,141.04 513.70,160.29 570.43,180.48 598.79,187.17 627.15,190.33 683.87,196.37 740.59,199.77" fill="none" stroke="#1e4a5f" stroke-width="1.75" stroke-linejoin="miter" stroke-linecap="square" />
+  <polygon points="485.34,137.17 489.22,141.04 485.34,144.92 481.47,141.04" fill="#1e4a5f" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="513.70,156.42 517.58,160.29 513.70,164.17 509.83,160.29" fill="#1e4a5f" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="570.43,176.60 574.30,180.48 570.43,184.35 566.55,180.48" fill="#1e4a5f" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="598.79,183.30 602.66,187.17 598.79,191.05 594.91,187.17" fill="#1e4a5f" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="627.15,186.45 631.02,190.33 627.15,194.20 623.27,190.33" fill="#1e4a5f" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="683.87,192.50 687.74,196.37 683.87,200.25 679.99,196.37" fill="#1e4a5f" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="740.59,195.89 744.47,199.77 740.59,203.64 736.72,199.77" fill="#1e4a5f" stroke="#faf9f5" stroke-width="0.75" />
+  <polyline points="485.34,164.56 513.70,179.86 570.43,206.39 598.79,215.01 627.15,212.25 683.87,220.97 740.59,220.78" fill="none" stroke="#8a6823" stroke-width="1.65" stroke-linejoin="miter" stroke-linecap="square" stroke-dasharray="4 2" />
+  <polygon points="485.34,160.68 489.22,167.85 481.47,167.85" fill="#8a6823" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="513.70,175.99 517.58,183.16 509.83,183.16" fill="#8a6823" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="570.43,202.51 574.30,209.68 566.55,209.68" fill="#8a6823" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="598.79,211.14 602.66,218.31 594.91,218.31" fill="#8a6823" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="627.15,208.38 631.02,215.54 623.27,215.54" fill="#8a6823" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="683.87,217.09 687.74,224.26 679.99,224.26" fill="#8a6823" stroke="#faf9f5" stroke-width="0.75" />
+  <polygon points="740.59,216.91 744.47,224.07 736.72,224.07" fill="#8a6823" stroke="#faf9f5" stroke-width="0.75" />
+  <polyline points="485.34,190.71 513.70,216.67 570.43,234.96 598.79,242.21 627.15,244.62 683.87,245.68 740.59,243.76" fill="none" stroke="#6a6860" stroke-width="1.75" stroke-linejoin="miter" stroke-linecap="square" stroke-dasharray="4 2" />
+  <circle cx="485.34" cy="190.71" r="3.10" fill="#6a6860" stroke="#faf9f5" stroke-width="0.75" />
+  <circle cx="513.70" cy="216.67" r="3.10" fill="#6a6860" stroke="#faf9f5" stroke-width="0.75" />
+  <circle cx="570.43" cy="234.96" r="3.10" fill="#6a6860" stroke="#faf9f5" stroke-width="0.75" />
+  <circle cx="598.79" cy="242.21" r="3.10" fill="#6a6860" stroke="#faf9f5" stroke-width="0.75" />
+  <circle cx="627.15" cy="244.62" r="3.10" fill="#6a6860" stroke="#faf9f5" stroke-width="0.75" />
+  <circle cx="683.87" cy="245.68" r="3.10" fill="#6a6860" stroke="#faf9f5" stroke-width="0.75" />
+  <circle cx="740.59" cy="243.76" r="3.10" fill="#6a6860" stroke="#faf9f5" stroke-width="0.75" />
+  <polyline points="485.34,199.52 513.70,222.24 570.43,236.43 598.79,247.61 627.15,243.08 683.87,242.49 740.59,233.83" fill="none" stroke="#c94a1c" stroke-width="2.35" stroke-linejoin="miter" stroke-linecap="square" />
+  <rect x="482.24" y="196.42" width="6.20" height="6.20" fill="#c94a1c" stroke="#faf9f5" stroke-width="0.75" />
+  <rect x="510.60" y="219.14" width="6.20" height="6.20" fill="#c94a1c" stroke="#faf9f5" stroke-width="0.75" />
+  <rect x="567.33" y="233.33" width="6.20" height="6.20" fill="#c94a1c" stroke="#faf9f5" stroke-width="0.75" />
+  <rect x="595.69" y="244.51" width="6.20" height="6.20" fill="#c94a1c" stroke="#faf9f5" stroke-width="0.75" />
+  <rect x="624.05" y="239.98" width="6.20" height="6.20" fill="#c94a1c" stroke="#faf9f5" stroke-width="0.75" />
+  <rect x="680.77" y="239.39" width="6.20" height="6.20" fill="#c94a1c" stroke="#faf9f5" stroke-width="0.75" />
+  <rect x="737.49" y="230.73" width="6.20" height="6.20" fill="#c94a1c" stroke="#faf9f5" stroke-width="0.75" />
+  <polyline points="485.34,284.16 513.70,310.84 570.43,333.70 598.79,335.48 627.15,339.79 683.87,341.29 740.59,345.27" fill="none" stroke="#191919" stroke-width="1.75" stroke-linejoin="miter" stroke-linecap="square" />
+  <circle cx="485.34" cy="284.16" r="3.10" fill="#191919" stroke="#faf9f5" stroke-width="0.75" />
+  <circle cx="513.70" cy="310.84" r="3.10" fill="#191919" stroke="#faf9f5" stroke-width="0.75" />
+  <circle cx="570.43" cy="333.70" r="3.10" fill="#191919" stroke="#faf9f5" stroke-width="0.75" />
+  <circle cx="598.79" cy="335.48" r="3.10" fill="#191919" stroke="#faf9f5" stroke-width="0.75" />
+  <circle cx="627.15" cy="339.79" r="3.10" fill="#191919" stroke="#faf9f5" stroke-width="0.75" />
+  <circle cx="683.87" cy="341.29" r="3.10" fill="#191919" stroke="#faf9f5" stroke-width="0.75" />
+  <circle cx="740.59" cy="345.27" r="3.10" fill="#191919" stroke="#faf9f5" stroke-width="0.75" />
+  <polyline points="485.34,322.66 513.70,334.72 570.43,347.01 598.79,348.78 627.15,348.11 683.87,345.60 740.59,340.93" fill="none" stroke="#c94a1c" stroke-width="2.15" stroke-linejoin="miter" stroke-linecap="square" />
+  <rect x="482.24" y="319.56" width="6.20" height="6.20" fill="#faf9f5" stroke="#c94a1c" stroke-width="1.50" />
+  <rect x="510.60" y="331.62" width="6.20" height="6.20" fill="#faf9f5" stroke="#c94a1c" stroke-width="1.50" />
+  <rect x="567.33" y="343.91" width="6.20" height="6.20" fill="#faf9f5" stroke="#c94a1c" stroke-width="1.50" />
+  <rect x="595.69" y="345.68" width="6.20" height="6.20" fill="#faf9f5" stroke="#c94a1c" stroke-width="1.50" />
+  <rect x="624.05" y="345.01" width="6.20" height="6.20" fill="#faf9f5" stroke="#c94a1c" stroke-width="1.50" />
+  <rect x="680.77" y="342.50" width="6.20" height="6.20" fill="#faf9f5" stroke="#c94a1c" stroke-width="1.50" />
+  <rect x="737.49" y="337.83" width="6.20" height="6.20" fill="#faf9f5" stroke="#c94a1c" stroke-width="1.50" />
+  <circle cx="598.79" cy="247.61" r="6.20" fill="none" stroke="#c94a1c" stroke-width="1.40" />
+  <circle cx="598.79" cy="348.78" r="6.20" fill="none" stroke="#c94a1c" stroke-width="1.40" />
+  <line x1="744.59" y1="199.77" x2="749.59" y2="189.50" stroke="#1e4a5f" stroke-width="0.85" stroke-dasharray="2 2" />
+  <text x="752.59" y="192.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.9" font-weight="600" fill="#1e4a5f">122 ms</text>
+  <line x1="744.59" y1="220.78" x2="749.59" y2="209.50" stroke="#8a6823" stroke-width="0.85" stroke-dasharray="2 2" />
+  <text x="752.59" y="212.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.9" font-weight="600" fill="#8a6823">75.4 ms</text>
+  <line x1="744.59" y1="233.83" x2="749.59" y2="227.50" stroke="#b53e13" stroke-width="0.85" stroke-dasharray="2 2" />
+  <text x="752.59" y="230.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.9" font-weight="700" fill="#b53e13">56.0 ms</text>
+  <line x1="744.59" y1="243.76" x2="749.59" y2="245.50" stroke="#6a6860" stroke-width="0.85" stroke-dasharray="2 2" />
+  <text x="752.59" y="248.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.9" font-weight="600" fill="#6a6860">44.6 ms</text>
+  <line x1="744.59" y1="340.93" x2="749.59" y2="331.50" stroke="#b53e13" stroke-width="0.85" stroke-dasharray="2 2" />
+  <text x="752.59" y="334.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.9" font-weight="700" fill="#b53e13">4.87 ms</text>
+  <line x1="744.59" y1="345.27" x2="749.59" y2="349.50" stroke="#191919" stroke-width="0.85" stroke-dasharray="2 2" />
+  <text x="752.59" y="352.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.9" font-weight="600" fill="#191919">4.41 ms</text>
+  <rect x="588.00" y="272.00" width="222.00" height="42.00" fill="#faf9f5" stroke="#c94a1c" stroke-width="1.15" />
+  <text x="596.00" y="285.50" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.6" font-weight="700" fill="#b53e13">5t SWEET SPOT: 40.9 ms HDB | 4.07 ms DBS</text>
+  <text x="596.00" y="298.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.6" font-weight="500" fill="#4f4e48">OpenMP barrier regresses on E cores;</text>
+  <text x="596.00" y="309.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.6" font-weight="500" fill="#4f4e48">Parlay work stealing stays flat at 6 to 10t</text>
+  <line x1="598.79" y1="254.11" x2="606.79" y2="272.00" stroke="#c94a1c" stroke-width="0.95" stroke-dasharray="2 2" />
+  <text x="598.79" y="365.28" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.6" font-weight="700" fill="#b53e13" text-anchor="middle">4.07 ms</text>
+  <rect x="474.00" y="120.00" width="346.00" height="260.00" fill="none" stroke="#191919" stroke-width="1.25" />
+  <rect x="0.75" y="0.75" width="838.50" height="444.50" fill="none" stroke="#191919" stroke-width="1.50" />
+</svg>

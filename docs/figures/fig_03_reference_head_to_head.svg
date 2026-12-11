@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="548" viewBox="0 0 840 548" role="img" aria-label="FFCL head to head against eight reference libraries across 140 comparable cells">
+  <style>
+    text { dominant-baseline: alphabetic; }
+  </style>
+  <rect x="0.00" y="0.00" width="840.00" height="548.00" fill="#f3f2ed" />
+  <rect x="0.00" y="3.00" width="840.00" height="55.00" fill="#eae8e0" />
+  <rect x="0.00" y="0.00" width="840.00" height="3.00" fill="#191919" />
+  <line x1="0.00" y1="58.00" x2="840.00" y2="58.00" stroke="#191919" stroke-width="1.25" />
+  <text x="20.00" y="22.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#c94a1c" letter-spacing="1.00">FIG 03 | REFERENCE HEAD TO HEAD</text>
+  <text x="20.00" y="45.00" font-family="&quot;Archivo&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="16.5" font-weight="800" fill="#191919" letter-spacing="-0.20">FFCL vs Eight Reference Libraries Across 140 Comparable Cells</text>
+  <text x="820.00" y="22.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.0" font-weight="600" fill="#4f4e48" text-anchor="end" letter-spacing="0.50">n = 10 000 | 1t &amp; 6t | 1D TO 10D</text>
+  <text x="820.00" y="42.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.0" font-weight="500" fill="#6a6860" text-anchor="end" letter-spacing="0.40">SHEET 03 OF 05 | RATIO = LIB / FFCL</text>
+  <line x1="0.00" y1="524.00" x2="840.00" y2="524.00" stroke="#ada99d" stroke-width="1.00" />
+  <text x="20.00" y="539.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500" fill="#6a6860">Ratio &gt; 1.0× means FFCL faster (geomean over comparable cells) | 50 FFCL only rows excluded from wins &amp; rank</text>
+  <text x="820.00" y="539.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="600" fill="#4f4e48" text-anchor="end">SOURCE: benchmark_references</text>
+  <rect x="1.00" y="58.00" width="838.00" height="58.00" fill="#faf9f5" />
+  <line x1="1.00" y1="116.00" x2="839.00" y2="116.00" stroke="#191919" stroke-width="1.25" />
+  <text x="17.00" y="74.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.3" font-weight="600" fill="#4f4e48" letter-spacing="0.60">M3 PRO WINS</text>
+  <text x="17.00" y="96.00" font-family="&quot;Archivo&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19.0" font-weight="800" fill="#c94a1c" letter-spacing="-0.30">103 / 140</text>
+  <text x="17.00" y="109.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.4" font-weight="500" fill="#4f4e48">73.6% vs 47.9% x86 64</text>
+  <line x1="210.50" y1="64.00" x2="210.50" y2="110.00" stroke="#ada99d" stroke-width="1.00" />
+  <text x="226.50" y="74.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.3" font-weight="600" fill="#4f4e48" letter-spacing="0.60">MEDIAN RANK</text>
+  <text x="226.50" y="96.00" font-family="&quot;Archivo&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19.0" font-weight="800" fill="#191919" letter-spacing="-0.30">#1</text>
+  <text x="226.50" y="109.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.4" font-weight="500" fill="#4f4e48">#1 in 7 / 8 workloads</text>
+  <line x1="420.00" y1="64.00" x2="420.00" y2="110.00" stroke="#ada99d" stroke-width="1.00" />
+  <text x="436.00" y="74.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.3" font-weight="600" fill="#4f4e48" letter-spacing="0.60">3D WIN RATE</text>
+  <text x="436.00" y="96.00" font-family="&quot;Archivo&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19.0" font-weight="800" fill="#c94a1c" letter-spacing="-0.30">26 / 28</text>
+  <text x="436.00" y="109.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.4" font-weight="500" fill="#4f4e48">92.9% · raw build only loss</text>
+  <line x1="629.50" y1="64.00" x2="629.50" y2="110.00" stroke="#ada99d" stroke-width="1.00" />
+  <text x="645.50" y="74.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.3" font-weight="600" fill="#4f4e48" letter-spacing="0.60">OFF BEST GEOMEAN</text>
+  <text x="645.50" y="96.00" font-family="&quot;Archivo&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19.0" font-weight="800" fill="#191919" letter-spacing="-0.30">1.09×</text>
+  <text x="645.50" y="109.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.4" font-weight="500" fill="#4f4e48">vs 1.33× on x86 64</text>
+  <text x="20.00" y="134.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.0" font-weight="700" fill="#191919" letter-spacing="0.30">A | WORKLOAD GEOMEAN RATIO (LIBRARY / FFCL · &gt; 1× FFCL FASTER)</text>
+  <rect x="20.00" y="143.00" width="9.00" height="9.00" fill="#c94a1c" />
+  <text x="33.00" y="151.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.3" font-weight="700" fill="#b53e13">Apple M3 Pro (arm64)</text>
+  <rect x="172.00" y="143.00" width="9.00" height="9.00" fill="#ada99d" stroke="#4f4e48" stroke-width="0.90" />
+  <text x="185.00" y="151.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.3" font-weight="500" fill="#4f4e48">Intel i5 9600KF (x86 64)</text>
+  <line x1="348.00" y1="147.50" x2="364.00" y2="147.50" stroke="#191919" stroke-width="1.25" stroke-dasharray="3 2" />
+  <text x="369.00" y="151.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.3" font-weight="600" fill="#4f4e48">1.0× parity</text>
+  <rect x="152.00" y="160.00" width="376.00" height="332.00" fill="#faf9f5" stroke="#191919" stroke-width="1.25" />
+  <rect x="152.75" y="160.75" width="61.92" height="330.50" fill="#eae8e0" fill-opacity="0.75" />
+  <line x1="152.00" y1="492.00" x2="152.00" y2="496.00" stroke="#191919" stroke-width="1.00" />
+  <text x="152.00" y="507.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500" fill="#4f4e48" text-anchor="middle">0×</text>
+  <line x1="214.67" y1="160.00" x2="214.67" y2="492.00" stroke="#191919" stroke-width="1.35" stroke-dasharray="4 2" />
+  <line x1="214.67" y1="492.00" x2="214.67" y2="496.00" stroke="#191919" stroke-width="1.00" />
+  <text x="214.67" y="507.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="700" fill="#191919" text-anchor="middle">1×</text>
+  <line x1="277.33" y1="160.00" x2="277.33" y2="492.00" stroke="#d4d1c7" stroke-width="1.00" />
+  <line x1="277.33" y1="492.00" x2="277.33" y2="496.00" stroke="#191919" stroke-width="1.00" />
+  <text x="277.33" y="507.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500" fill="#4f4e48" text-anchor="middle">2×</text>
+  <line x1="340.00" y1="160.00" x2="340.00" y2="492.00" stroke="#d4d1c7" stroke-width="1.00" />
+  <line x1="340.00" y1="492.00" x2="340.00" y2="496.00" stroke="#191919" stroke-width="1.00" />
+  <text x="340.00" y="507.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500" fill="#4f4e48" text-anchor="middle">3×</text>
+  <line x1="402.67" y1="160.00" x2="402.67" y2="492.00" stroke="#d4d1c7" stroke-width="1.00" />
+  <line x1="402.67" y1="492.00" x2="402.67" y2="496.00" stroke="#191919" stroke-width="1.00" />
+  <text x="402.67" y="507.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500" fill="#4f4e48" text-anchor="middle">4×</text>
+  <line x1="465.33" y1="160.00" x2="465.33" y2="492.00" stroke="#d4d1c7" stroke-width="1.00" />
+  <line x1="465.33" y1="492.00" x2="465.33" y2="496.00" stroke="#191919" stroke-width="1.00" />
+  <text x="465.33" y="507.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500" fill="#4f4e48" text-anchor="middle">5×</text>
+  <line x1="528.00" y1="492.00" x2="528.00" y2="496.00" stroke="#191919" stroke-width="1.00" />
+  <text x="528.00" y="507.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500" fill="#4f4e48" text-anchor="middle">6×</text>
+  <text x="144.00" y="177.03" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.7" font-weight="700" fill="#191919" text-anchor="end">dbscan vs clustering</text>
+  <rect x="152.00" y="164.50" width="316.03" height="9.00" fill="#c94a1c" />
+  <rect x="152.00" y="175.50" width="139.12" height="7.50" fill="#ada99d" stroke="#4f4e48" stroke-width="0.75" />
+  <line x1="152.00" y1="187.67" x2="528.00" y2="187.67" stroke="#d4d1c7" stroke-width="0.75" />
+  <text x="144.00" y="204.70" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.7" font-weight="600" fill="#191919" text-anchor="end">dbscan vs arborx</text>
+  <rect x="152.00" y="192.17" width="263.63" height="9.00" fill="#c94a1c" />
+  <rect x="152.00" y="203.17" width="143.51" height="7.50" fill="#ada99d" stroke="#4f4e48" stroke-width="0.75" />
+  <line x1="152.00" y1="215.33" x2="528.00" y2="215.33" stroke="#d4d1c7" stroke-width="0.75" />
+  <text x="144.00" y="232.37" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.7" font-weight="600" fill="#191919" text-anchor="end">radius vs arborx</text>
+  <rect x="152.00" y="219.83" width="220.44" height="9.00" fill="#c94a1c" />
+  <rect x="152.00" y="230.83" width="120.32" height="7.50" fill="#ada99d" stroke="#4f4e48" stroke-width="0.75" />
+  <line x1="152.00" y1="243.00" x2="528.00" y2="243.00" stroke="#d4d1c7" stroke-width="0.75" />
+  <text x="144.00" y="260.03" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.7" font-weight="600" fill="#191919" text-anchor="end">dbscan vs eleobert</text>
+  <rect x="152.00" y="247.50" width="207.66" height="9.00" fill="#c94a1c" />
+  <rect x="152.00" y="258.50" width="135.36" height="7.50" fill="#ada99d" stroke="#4f4e48" stroke-width="0.75" />
+  <line x1="152.00" y1="270.67" x2="528.00" y2="270.67" stroke="#d4d1c7" stroke-width="0.75" />
+  <text x="144.00" y="287.70" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.7" font-weight="600" fill="#191919" text-anchor="end">knn vs arborx</text>
+  <rect x="152.00" y="275.17" width="165.40" height="9.00" fill="#c94a1c" />
+  <rect x="152.00" y="286.17" width="77.71" height="7.50" fill="#ada99d" stroke="#4f4e48" stroke-width="0.75" />
+  <line x1="152.00" y1="298.33" x2="528.00" y2="298.33" stroke="#d4d1c7" stroke-width="0.75" />
+  <text x="144.00" y="315.37" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.7" font-weight="600" fill="#191919" text-anchor="end">mst vs arborx</text>
+  <rect x="152.00" y="302.83" width="162.36" height="9.00" fill="#c94a1c" />
+  <rect x="152.00" y="313.83" width="72.69" height="7.50" fill="#ada99d" stroke="#4f4e48" stroke-width="0.75" />
+  <line x1="152.00" y1="326.00" x2="528.00" y2="326.00" stroke="#d4d1c7" stroke-width="0.75" />
+  <text x="144.00" y="343.03" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.7" font-weight="600" fill="#191919" text-anchor="end">dbscan vs pdbscan</text>
+  <rect x="152.00" y="330.50" width="151.76" height="9.00" fill="#c94a1c" />
+  <rect x="152.00" y="341.50" width="115.31" height="7.50" fill="#ada99d" stroke="#4f4e48" stroke-width="0.75" />
+  <line x1="152.00" y1="353.67" x2="528.00" y2="353.67" stroke="#d4d1c7" stroke-width="0.75" />
+  <text x="144.00" y="370.70" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.7" font-weight="600" fill="#191919" text-anchor="end">mst vs wangyiqiu</text>
+  <rect x="152.00" y="358.17" width="147.88" height="9.00" fill="#c94a1c" />
+  <rect x="152.00" y="369.17" width="137.87" height="7.50" fill="#ada99d" stroke="#4f4e48" stroke-width="0.75" />
+  <line x1="152.00" y1="381.33" x2="528.00" y2="381.33" stroke="#d4d1c7" stroke-width="0.75" />
+  <text x="144.00" y="398.37" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.7" font-weight="600" fill="#191919" text-anchor="end">kmeans vs clustering</text>
+  <rect x="152.00" y="385.83" width="133.58" height="9.00" fill="#c94a1c" />
+  <rect x="152.00" y="396.83" width="62.67" height="7.50" fill="#ada99d" stroke="#4f4e48" stroke-width="0.75" />
+  <line x1="152.00" y1="409.00" x2="528.00" y2="409.00" stroke="#d4d1c7" stroke-width="0.75" />
+  <text x="144.00" y="426.03" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.7" font-weight="600" fill="#191919" text-anchor="end">mst vs clustering</text>
+  <rect x="152.00" y="413.50" width="85.32" height="9.00" fill="#c94a1c" />
+  <rect x="152.00" y="424.50" width="69.56" height="7.50" fill="#ada99d" stroke="#4f4e48" stroke-width="0.75" />
+  <line x1="152.00" y1="436.67" x2="528.00" y2="436.67" stroke="#d4d1c7" stroke-width="0.75" />
+  <text x="144.00" y="453.70" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.7" font-weight="600" fill="#191919" text-anchor="end">knn vs pico</text>
+  <rect x="152.00" y="441.17" width="67.92" height="9.00" fill="#c94a1c" />
+  <rect x="152.00" y="452.17" width="54.52" height="7.50" fill="#ada99d" stroke="#4f4e48" stroke-width="0.75" />
+  <line x1="152.00" y1="464.33" x2="528.00" y2="464.33" stroke="#d4d1c7" stroke-width="0.75" />
+  <text x="144.00" y="481.37" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.7" font-weight="600" fill="#4f4e48" text-anchor="end">build vs arborx</text>
+  <rect x="152.00" y="468.83" width="38.66" height="9.00" fill="#c94a1c" />
+  <rect x="152.00" y="479.83" width="40.73" height="7.50" fill="#ada99d" stroke="#4f4e48" stroke-width="0.75" />
+  <line x1="214.67" y1="160.00" x2="214.67" y2="492.00" stroke="#191919" stroke-width="1.25" stroke-dasharray="4 2" />
+  <text x="473.03" y="172.20" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="700" fill="#b53e13">5.04×</text>
+  <text x="296.12" y="182.40" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="500" fill="#4f4e48">2.22×</text>
+  <text x="420.63" y="199.87" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="700" fill="#b53e13">4.21×</text>
+  <text x="300.51" y="210.07" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="500" fill="#4f4e48">2.29×</text>
+  <text x="377.44" y="227.53" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="700" fill="#b53e13">3.52×</text>
+  <text x="277.32" y="237.73" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="500" fill="#4f4e48">1.92×</text>
+  <text x="364.66" y="255.20" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="700" fill="#b53e13">3.31×</text>
+  <text x="292.36" y="265.40" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="500" fill="#4f4e48">2.16×</text>
+  <text x="322.40" y="282.87" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="700" fill="#b53e13">2.64×</text>
+  <text x="234.71" y="293.07" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="500" fill="#4f4e48">1.24×</text>
+  <text x="319.36" y="310.53" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="700" fill="#b53e13">2.59×</text>
+  <text x="229.69" y="320.73" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="500" fill="#4f4e48">1.16×</text>
+  <text x="308.76" y="338.20" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="700" fill="#b53e13">2.42×</text>
+  <text x="272.31" y="348.40" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="500" fill="#4f4e48">1.84×</text>
+  <text x="304.88" y="365.87" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="700" fill="#b53e13">2.36×</text>
+  <text x="294.87" y="376.07" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="500" fill="#4f4e48">2.20×</text>
+  <text x="290.58" y="393.53" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="700" fill="#b53e13">2.13×</text>
+  <text x="219.67" y="403.73" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="500" fill="#4f4e48">1.00×</text>
+  <text x="242.32" y="421.20" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="700" fill="#b53e13">1.36×</text>
+  <text x="226.56" y="431.40" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="500" fill="#4f4e48">1.11×</text>
+  <text x="224.92" y="448.87" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="700" fill="#b53e13">1.08×</text>
+  <rect x="210.02" y="452.67" width="27.18" height="8.19" fill="#faf9f5" />
+  <text x="211.52" y="459.07" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="500" fill="#4f4e48">0.87×</text>
+  <rect x="194.16" y="469.97" width="27.80" height="8.40" fill="#faf9f5" />
+  <text x="195.66" y="476.53" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="700" fill="#b53e13">0.62×</text>
+  <rect x="196.23" y="480.34" width="27.18" height="8.19" fill="#faf9f5" />
+  <text x="197.73" y="486.73" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" font-weight="500" fill="#4f4e48">0.65×</text>
+  <rect x="152.00" y="160.00" width="376.00" height="332.00" fill="none" stroke="#191919" stroke-width="1.25" />
+  <text x="550.00" y="134.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.0" font-weight="700" fill="#191919" letter-spacing="0.40">B | WIN RATE BY DIMENSION</text>
+  <rect x="550.00" y="141.00" width="9.00" height="9.00" fill="#ada99d" stroke="#4f4e48" stroke-width="0.90" />
+  <text x="563.00" y="149.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="500" fill="#4f4e48">x86 64 (67/140)</text>
+  <rect x="682.00" y="141.00" width="9.00" height="9.00" fill="#c94a1c" />
+  <text x="695.00" y="149.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="700" fill="#b53e13">M3 Pro (103/140)</text>
+  <rect x="582.00" y="164.00" width="238.00" height="246.00" fill="#faf9f5" stroke="#191919" stroke-width="1.25" />
+  <text x="576.00" y="413.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#4f4e48" text-anchor="end">0%</text>
+  <line x1="582.00" y1="348.50" x2="820.00" y2="348.50" stroke="#d4d1c7" stroke-width="1.00" />
+  <text x="576.00" y="351.50" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#4f4e48" text-anchor="end">25%</text>
+  <line x1="582.00" y1="287.00" x2="820.00" y2="287.00" stroke="#d4d1c7" stroke-width="1.00" stroke-dasharray="3 2" />
+  <text x="576.00" y="290.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#4f4e48" text-anchor="end">50%</text>
+  <line x1="582.00" y1="225.50" x2="820.00" y2="225.50" stroke="#d4d1c7" stroke-width="1.00" />
+  <text x="576.00" y="228.50" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#4f4e48" text-anchor="end">75%</text>
+  <text x="576.00" y="167.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="500" fill="#4f4e48" text-anchor="end">100%</text>
+  <rect x="588.50" y="260.64" width="15.00" height="149.36" fill="#ada99d" stroke="#4f4e48" stroke-width="0.90" />
+  <rect x="608.00" y="190.36" width="15.00" height="219.64" fill="#c94a1c" />
+  <text x="596.00" y="255.14" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="600" fill="#4f4e48" text-anchor="middle">61%</text>
+  <text x="615.50" y="184.86" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="700" fill="#b53e13" text-anchor="middle">89%</text>
+  <text x="605.80" y="425.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#191919" text-anchor="middle">1D</text>
+  <rect x="636.10" y="251.86" width="15.00" height="158.14" fill="#ada99d" stroke="#4f4e48" stroke-width="0.90" />
+  <rect x="655.60" y="181.57" width="15.00" height="228.43" fill="#c94a1c" />
+  <text x="643.60" y="246.36" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="600" fill="#4f4e48" text-anchor="middle">64%</text>
+  <text x="663.10" y="176.07" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="700" fill="#b53e13" text-anchor="middle">93%</text>
+  <text x="653.40" y="425.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#191919" text-anchor="middle">2D</text>
+  <rect x="683.70" y="251.86" width="15.00" height="158.14" fill="#ada99d" stroke="#4f4e48" stroke-width="0.90" />
+  <rect x="703.20" y="181.57" width="15.00" height="228.43" fill="#c94a1c" />
+  <text x="691.20" y="246.36" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="600" fill="#4f4e48" text-anchor="middle">64%</text>
+  <text x="710.70" y="176.07" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="700" fill="#b53e13" text-anchor="middle">93%</text>
+  <text x="701.00" y="425.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#191919" text-anchor="middle">3D</text>
+  <rect x="731.30" y="330.93" width="15.00" height="79.07" fill="#ada99d" stroke="#4f4e48" stroke-width="0.90" />
+  <rect x="750.80" y="225.50" width="15.00" height="184.50" fill="#c94a1c" />
+  <text x="738.80" y="325.43" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="600" fill="#4f4e48" text-anchor="middle">32%</text>
+  <text x="758.30" y="220.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="700" fill="#b53e13" text-anchor="middle">75%</text>
+  <text x="748.60" y="425.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#191919" text-anchor="middle">4D</text>
+  <rect x="778.90" y="366.07" width="15.00" height="43.93" fill="#ada99d" stroke="#4f4e48" stroke-width="0.90" />
+  <rect x="798.40" y="366.07" width="15.00" height="43.93" fill="#c94a1c" />
+  <text x="796.15" y="360.57" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="700" fill="#191919" text-anchor="middle">18%</text>
+  <text x="796.20" y="425.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#191919" text-anchor="middle">10D</text>
+  <rect x="582.00" y="164.00" width="238.00" height="246.00" fill="none" stroke="#191919" stroke-width="1.25" />
+  <rect x="550.00" y="434.00" width="270.00" height="72.00" fill="#eae8e0" stroke="#191919" stroke-width="1.15" />
+  <line x1="550.00" y1="454.00" x2="820.00" y2="454.00" stroke="#ada99d" stroke-width="0.90" />
+  <text x="560.00" y="447.50" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="700" fill="#b53e13" letter-spacing="0.40">M3 PRO WINS / 28 CELLS PER DIM</text>
+  <text x="560.00" y="470.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.1" font-weight="700" fill="#191919">1D:25/28  2D:26/28  3D:26/28  4D:21/28  10D:5/28</text>
+  <text x="560.00" y="485.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.0" font-weight="600" fill="#4f4e48">1D to 3D: 77 / 84 wins (91.7% win rate)</text>
+  <text x="560.00" y="498.00" font-family="&quot;Sometype Mono&quot;, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.9" font-weight="500" fill="#6a6860">10D: clustering leads high D MST / HDBSCAN</text>
+  <rect x="0.75" y="0.75" width="838.50" height="546.50" fill="none" stroke="#191919" stroke-width="1.50" />
+</svg>
