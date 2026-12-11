@@ -122,7 +122,8 @@ The root `CMakeLists.txt` drives every build through `-DMODE`; only the referenc
 project.
 
 ```sh
-# the library -> build/libffcl.so
+# on macOS, install OpenMP once before configuring: brew install libomp
+# the library -> build/libffcl.so (or .dylib on macOS)
 cmake -B build . && cmake --build build -j
 # the unit tests -> test/build/
 cmake -B test/build -DMODE=gtest . && cmake --build test/build -j
@@ -433,12 +434,11 @@ int main() {
 
 ## Where the results are
 
-- [`benchmark/README.md`](benchmark/README.md) — FFCL's own numbers on the generated 2-D datasets.
+- [`benchmark/README.md`](benchmark/README.md) — FFCL's own numbers across 1-D to 10-D on Linux x86-64 (Intel Core i5-9600KF) and macOS arm64 (Apple M3 Pro).
 - [`benchmark_references/README.md`](benchmark_references/README.md) — the multi-dimension matrix
   against the other libraries FFCL is compared with.
 
-Each file is regenerated from the raw JSON by the script next to it, so it records the machine and
-the exact settings of the run it describes.
+Each file is regenerated from the raw cell JSON / committed per-machine snapshots under `benchmark/snapshots/` by the script next to it, so it records the machine and the exact settings of the run it describes.
 
 ## Accuracy and precision
 
@@ -684,7 +684,7 @@ functions.
   call, which hurts the worst-case latency more than the average.
 - **Not benchmarked at robotics sizes.** Everything published is n = 10 000. A lidar sweep or a
   downsampled stereo cloud is 50 000 to 500 000 samples.
-- **x86 only.** No aarch64 numbers (Jetson, Graviton) and no NEON tuning.
+- **No Jetson/Graviton numbers and no explicit NEON tuning.** Desktop/laptop aarch64 numbers (Apple M3 Pro, macOS) are in [`benchmark/README.md`](benchmark/README.md), but embedded/server aarch64 targets (Jetson, Graviton) are still unmeasured and the distance loops rely on compiler auto-vectorisation rather than hand-tuned NEON.
 
 ## Requirements and caveats
 
