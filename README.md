@@ -15,9 +15,10 @@ Treat those rankings as indicative rather than absolute. **Deciding which cluste
 "best" is genuinely hard, because the answer depends on the distribution of the data** — density,
 dimension, cluster shape, duplicates, and whether the workload is a build, a query or a full
 clustering. The tables in [`benchmark/README.md`](benchmark/README.md) report FFCL alone across seven
-dataset shapes; [`benchmark_references/README.md`](benchmark_references/README.md) reports the
-side-by-side comparison, with the exact settings, so you can judge whether your own data resembles
-any of them.
+dataset shapes; [`benchmark_references/README.md`](benchmark_references/README.md) (Linux x86-64)
+and [`benchmark_references/apple_m3_pro_macos.md`](benchmark_references/apple_m3_pro_macos.md)
+(Apple M3 Pro, macOS arm64) report the side-by-side comparison, with the exact settings, so you
+can judge whether your own data resembles any of them.
 
 Everything is templated on **random-access iterators**, so any contiguous 2-D buffer you already hold
 is accepted directly: a `std::vector`, a raw `float*` from a sensor or a point-cloud library, an
@@ -37,7 +38,8 @@ include/ src/                the library (header-only; src/ holds one translatio
 test/                        fast functional unit tests, mirroring include/ffcl
 benchmark/                   FFCL on its own: measurements, tables in benchmark/README.md
 benchmark_references/        the comparison against other libraries: clones, adapters, scripts
-                             and the tables in benchmark_references/README.md
+                             and the tables in benchmark_references/README.md (Linux x86-64)
+                             and benchmark_references/apple_m3_pro_macos.md (Apple M3 Pro arm64)
 ```
 
 `benchmark/` measures FFCL and reports FFCL numbers only; `benchmark_references/` is the only place
@@ -684,7 +686,7 @@ functions.
   call, which hurts the worst-case latency more than the average.
 - **Not benchmarked at robotics sizes.** Everything published is n = 10 000. A lidar sweep or a
   downsampled stereo cloud is 50 000 to 500 000 samples.
-- **No Jetson/Graviton numbers and no explicit NEON tuning.** Desktop/laptop aarch64 numbers (Apple M3 Pro, macOS) are in [`benchmark/README.md`](benchmark/README.md), but embedded/server aarch64 targets (Jetson, Graviton) are still unmeasured and the distance loops rely on compiler auto-vectorisation rather than hand-tuned NEON.
+- **No Jetson/Graviton numbers and no explicit NEON tuning.** Desktop/laptop aarch64 numbers (Apple M3 Pro, macOS) are in [`benchmark/README.md`](benchmark/README.md) and [`benchmark_references/apple_m3_pro_macos.md`](benchmark_references/apple_m3_pro_macos.md), but embedded/server aarch64 targets (Jetson, Graviton) are still unmeasured and the distance loops rely on compiler auto-vectorisation rather than hand-tuned NEON.
 
 ## Requirements and caveats
 

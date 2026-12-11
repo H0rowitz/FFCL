@@ -2,6 +2,13 @@
 
 FFCL against the reference libraries under `benchmark_references/`, at 10 000 samples, five feature counts, one and six threads. Every table is a pure function of the cell files; nothing is hand-edited.
 
+The tables below are the Linux x86-64 (Intel Core i5-9600KF) run. The matching **Apple M3 Pro (macOS arm64)** 313-cell reference run lives in [`benchmark_references/apple_m3_pro_macos.md`](apple_m3_pro_macos.md) (snapshot: [`snapshots/apple-m3-pro-macos-arm64.json`](snapshots/apple-m3-pro-macos-arm64.json)):
+
+| platform | FFCL wins | median rank | off best | 3-D wins | `dbscan` vs `clustering` | `mst` vs `arborx` | `kmeans` vs `clustering` | `knn` vs `pico` |
+|---|---|---|---|---|---|---|---|---|
+| Intel Core i5-9600KF (Linux x86-64) | 67 / 140 (47.9%) | 2 | 1.33× | 18 / 28 | 2.22× | 1.16× | 1.00× | 0.87× |
+| [Apple M3 Pro (macOS arm64)](apple_m3_pro_macos.md) | **103 / 140 (73.6%)** | **1** | **1.09×** | **26 / 28** | **5.04×** | **2.59×** | **2.13×** | **1.08×** |
+
 ## How to read this
 
 - **CPU** Intel(R) Core(TM) i5-9600KF CPU @ 3.70GHz, 6 physical cores, 6 hardware threads (no SMT), governor `performance`.

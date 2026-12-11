@@ -18,6 +18,7 @@ family plus `clustering` (DBSCAN, the whole HDBSCAN family, KMeans) and `eleober
 DBSCAN). The other adapters still build and can be measured one cell at a time with the per-cell CLI.
 """
 
+import argparse
 import glob
 import json
 import math
@@ -64,7 +65,7 @@ def load_cells(directory):
     stage is averaged, because the build is the stated exception to the cumulative rule.
     """
     cells = {}
-    for path in glob.glob(os.path.join(directory, "*.json")):
+    for path in sorted(glob.glob(os.path.join(directory, "*.json"))):
         cell = matrix.parse_key(os.path.basename(path)[:-5])
         _, stage = expected_stage(cell["library"], cell["algorithm"])
         rows = [json.loads(line) for line in open(path) if line.strip()]
@@ -78,6 +79,15 @@ def load_cells(directory):
 
 
 def cpu_model():
+    if sys.platform == "darwin":
+        try:
+            brand = subprocess.check_output(
+                ["sysctl", "-n", "machdep.cpu.brand_string"], text=True, stderr=subprocess.DEVNULL
+            ).strip()
+            if brand:
+                return brand
+        except (OSError, subprocess.CalledProcessError):
+            pass
     try:
         with open("/proc/cpuinfo") as stream:
             for line in stream:
@@ -96,23 +106,34 @@ def compiler():
     the FFCL column.
     """
     cache = os.path.join(REPO_ROOT, "benchmark", "build", "CMakeCache.txt")
+    compiler_path = None
     try:
         with open(cache) as stream:
             for line in stream:
                 if line.startswith("CMAKE_CXX_COMPILER:"):
-                    path = line.split("=", 1)[1].strip()
-                    return subprocess.check_output([path, "--version"], text=True).splitlines()[0]
+                    compiler_path = line.split("=", 1)[1].strip()
+                    break
     except Exception:
         pass
-    for candidate in ("g++", "g++-16"):
+    for candidate in ([compiler_path] if compiler_path else []) + ["c++", "g++", "g++-16"]:
         try:
-            return subprocess.check_output([candidate, "--version"], text=True).splitlines()[0]
+            first = subprocess.check_output([candidate, "--version"], text=True).splitlines()[0].strip()
+            if sys.platform == "darwin" and os.path.exists("/opt/homebrew/opt/libomp"):
+                ver = os.path.basename(os.path.realpath("/opt/homebrew/opt/libomp"))
+                return f"{first} + Homebrew libomp {ver}"
+            return first
         except Exception:
             continue
     return "unknown"
 
 
 def governor():
+    if sys.platform == "darwin":
+        try:
+            ver = subprocess.check_output(["sw_vers", "-productVersion"], text=True).strip()
+            return f"macOS {ver} (Darwin {platform.release()}, {platform.machine()}, AC power)"
+        except (OSError, subprocess.CalledProcessError):
+            return "macOS"
     try:
         with open("/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor") as stream:
             return stream.read().strip()
@@ -313,11 +334,25 @@ def findings(cells):
                     if other_ms is not None and (other, algorithm) not in matrix.PARTIAL:
                         row_values[other] = other_ms
                 if row_values:
-                    winner = min(row_values, key=row_values.get)
+                    winner = min(
+                        row_values,
+                        key=lambda lib: (
+                            row_values[lib],
+                            REFERENCE_ORDER.index(lib) if lib in REFERENCE_ORDER else len(REFERENCE_ORDER),
+                            lib,
+                        ),
+                    )
                     best_count[winner] = best_count.get(winner, 0) + 1
             if not best_count:
                 continue
-            dominant = max(best_count, key=best_count.get)
+            dominant = min(
+                best_count,
+                key=lambda lib: (
+                    -best_count[lib],
+                    REFERENCE_ORDER.index(lib) if lib in REFERENCE_ORDER else len(REFERENCE_ORDER),
+                    lib,
+                ),
+            )
             workload_ranks = sorted(per_workload[algorithm])
             out.append(
                 f"| {algorithm} | {workload_ranks[len(workload_ranks) // 2]} | {matrix.SHORT[dominant]} "
@@ -380,32 +415,100 @@ def findings(cells):
     return "\n".join(out)
 
 
+def save_snapshot(path, cells):
+    """Export all loaded FFCL + reference cells to a committed per-machine JSON snapshot."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    flat = {}
+    for (library, algorithm, k, dim, n, threads), ms in sorted(cells.items()):
+        if library == "ffcl":
+            leaf = matrix.leaf_for(n) if algorithm in matrix.TREE_ALGORITHMS else 0
+        else:
+            leaf = matrix.REFERENCE_LEAF if algorithm in matrix.TREE_ALGORITHMS else 0
+        key = matrix.cell_key(library, algorithm, k, dim, n, threads, leaf)
+        flat[key] = round(ms, 6)
+    payload = {
+        "cpu": f"{cpu_model()}, {cpu_topology.description()}",
+        "environment": governor(),
+        "compiler": compiler(),
+        "cells_ms": flat,
+    }
+    with open(path, "w") as stream:
+        json.dump(payload, stream, indent=2)
+        stream.write("\n")
+    print(f"saved {path} ({len(flat)} cells)")
+
+
+def load_snapshot(path):
+    with open(path) as stream:
+        payload = json.load(stream)
+    cells = {}
+    for key, ms in payload["cells_ms"].items():
+        cell = matrix.parse_key(key)
+        cells[(cell["library"], cell["algorithm"], cell["k"], cell["dim"], cell["n"], cell["threads"])] = ms
+    return payload, cells
+
+
 def main():
-    ffcl = load_cells(FFCL_CELLS)
-    refs = load_cells(REF_CELLS)
-    cells = {**ffcl, **refs}
-    if not ffcl:
-        sys.exit(
-            f"no FFCL cell files in {FFCL_CELLS}\n"
-            "Run benchmark/scripts/run_cells.sh first (see the Reproducing section of this file)."
-        )
+    parser = argparse.ArgumentParser(description="Render reference benchmark tables from cells or a snapshot.")
+    parser.add_argument("--output", default=README_PATH, help="Output markdown path (default: benchmark_references/README.md)")
+    parser.add_argument("--save-snapshot", metavar="PATH", help="Save loaded cells to a JSON snapshot")
+    parser.add_argument("--from-snapshot", metavar="PATH", help="Render tables from a committed JSON snapshot")
+    args = parser.parse_args()
+
+    snap_meta = None
+    if args.from_snapshot:
+        snap_meta, cells = load_snapshot(args.from_snapshot)
+    else:
+        ffcl = load_cells(FFCL_CELLS)
+        refs = load_cells(REF_CELLS)
+        cells = {**ffcl, **refs}
+        if not ffcl:
+            sys.exit(
+                f"no FFCL cell files in {FFCL_CELLS}\n"
+                "Run benchmark/scripts/run_cells.sh first (see the Reproducing section of this file)."
+            )
+        if args.save_snapshot:
+            save_snapshot(args.save_snapshot, cells)
 
     present = {(dim, n, threads) for (_, _, _, dim, n, threads) in cells}
     dims = [d for d in matrix.DIMS if any(c[0] == d for c in present)]
 
+    is_darwin = (sys.platform == "darwin") if not snap_meta else ("macOS" in snap_meta.get("environment", ""))
+    cpu_line = (
+        f"{snap_meta['cpu']}, {snap_meta['environment']}"
+        if snap_meta
+        else (
+            f"{cpu_model()}, {cpu_topology.description()}, {governor()}"
+            if is_darwin
+            else f"{cpu_model()}, {cpu_topology.description()}, governor `{governor()}`"
+        )
+    )
+    compiler_str = snap_meta["compiler"] if snap_meta else compiler()
+    ref_flags = "`-O3 -DNDEBUG -mcpu=native`" if is_darwin else "`-O3 -march=native`"
+    ffcl_flags = "`-O3` (default Release)" if is_darwin else "default flags"
+
     lines = []
-    lines.append("# FFCL against the reference libraries")
+    if is_darwin:
+        lines.append("# FFCL against the reference libraries — Apple M3 Pro (macOS arm64)")
+    else:
+        lines.append("# FFCL against the reference libraries")
     lines.append("")
     lines.append(
         "FFCL against the reference libraries under `benchmark_references/`, at 10 000 samples, five "
-        "feature counts, one and six threads. Every table is a pure function of the cell files; "
-        "nothing is hand-edited."
+        "feature counts, one and six threads. Every table is a pure function of the cell files"
+        + (" (archived in `benchmark_references/snapshots/apple-m3-pro-macos-arm64.json`); " if is_darwin else "; ")
+        + "nothing is hand-edited."
     )
+    if is_darwin:
+        lines.append("")
+        lines.append(
+            "The Linux x86-64 (Intel Core i5-9600KF) matrix lives in [`benchmark_references/README.md`](README.md)."
+        )
     lines.append("")
     lines.append("## How to read this")
     lines.append("")
-    lines.append(f"- **CPU** {cpu_model()}, {cpu_topology.description()}, governor `{governor()}`.")
-    lines.append(f"- **Compiler** {compiler()} for FFCL; the reference adapters build at `-O3 -march=native`.")
+    lines.append(f"- **CPU** {cpu_line}.")
+    lines.append(f"- **Compiler** {compiler_str} for FFCL ({ffcl_flags}); the reference adapters build at {ref_flags}.")
     lines.append(
         "- **Ratio convention**: every library cell is **library time ÷ FFCL time**. `< 1` means the "
         "library is faster, `> 1` means slower, and the FFCL column is `1.00`. The winner is the "
@@ -426,12 +529,21 @@ def main():
         "own 20; `clustering`'s DBSCAN honours 40 through its range-index template but its HDBSCAN MST "
         "backends hardcode 64 (Boruvka) and 16 (Prim); `eleobert` hardcodes 10."
     )
-    lines.append(
-        "- **Threads**: 1 and 6, pinned with `taskset` to one hardware thread per physical core, "
-        "`OMP_NUM_THREADS` / `PARLAY_NUM_THREADS` set per row and the OpenMP threads bound with "
-        "`OMP_PROC_BIND=true OMP_PLACES=cores`. pico_tree, mlpack and the Python rows are "
-        "single-threaded by construction and appear in the one-thread tables only."
-    )
+    if is_darwin:
+        lines.append(
+            "- **Threads**: 1 and 6, `OMP_NUM_THREADS` / `PARLAY_NUM_THREADS` set per row, "
+            "`OMP_PROC_BIND=true OMP_PLACES=cores`, and `KMP_BLOCKTIME=200` on macOS so Homebrew "
+            "`libomp` (which defaults to `0 ms` on Darwin) matches Linux OpenMP's active wait window. "
+            "macOS does not expose userland `taskset` core pinning. pico_tree, mlpack and the Python "
+            "rows are single-threaded by construction and appear in the one-thread tables only."
+        )
+    else:
+        lines.append(
+            "- **Threads**: 1 and 6, pinned with `taskset` to one hardware thread per physical core, "
+            "`OMP_NUM_THREADS` / `PARLAY_NUM_THREADS` set per row and the OpenMP threads bound with "
+            "`OMP_PROC_BIND=true OMP_PLACES=cores`. pico_tree, mlpack and the Python rows are "
+            "single-threaded by construction and appear in the one-thread tables only."
+        )
     lines.append(
         "- **Cumulative rows**: every row is timed from the raw dataset to its own result, including "
         "the index build and, for the tree rows, the core distances and the MST. The two exceptions "
@@ -679,12 +791,30 @@ def main():
         "- **One executable per library**, because linking mlpack/armadillo next to nanoflann slowed "
         "the nanoflann 4-D kNN loop by 26%, and pdbscan and wangyiqiu vendor clashing parlay schedulers."
     )
+    if is_darwin:
+        lines.append(
+            "- **Upstream ARM64 / macOS portability patches required to measure three references.** "
+            "FFCL, `pico_tree`, `eleobert`, `ArborX` (Kokkos 5.3.0 with `ARM_NEON` + `Kokkos::OpenMP`), "
+            "`pdbscan`, `mlpack` (Armadillo 15.8.0 + Apple Accelerate) and `sklearn` ran unmodified on "
+            "Apple M3 Pro. Three competing libraries needed minimal local correctness fixes (no "
+            "algorithmic changes) to build or avoid crashing on arm64/macOS: "
+            "(1) `Lallapallooza/clustering@6a7ca58` failed to compile without `CLUSTERING_USE_AVX2` "
+            "(missing `#ifdef CLUSTERING_USE_AVX2` guards in `afkmc2_seeder.h` and "
+            "`pairwise_argmin_outer.h`) and hit an ASan-confirmed heap-buffer-overflow on non-AVX2 "
+            "small-`d` KMeans (`needsChunk` in `lloyd_fused_gemm.h`); "
+            "(2) `Lallapallooza/citor` crashed at process exit on macOS libc++ (`mutex lock failed`) "
+            "due to static destruction order of `FutexFallbackState` in `futex_park.h`; "
+            "(3) `wangyiqiu/hdbscan@e120dcf` crashed (`SIGBUS`) / deadlocked on 6-thread ARM64 due to "
+            "`memory_order_relaxed` on its vendored 2020 `parlay/scheduler.h` deque and "
+            "`work_stealing_job.h` barrier (already fixed to `acquire`/`release` in the author's newer "
+            "`pdbscan`)."
+        )
     lines.append("")
 
-    with open(README_PATH, "w") as stream:
+    with open(args.output, "w") as stream:
         stream.write("\n".join(lines) + "\n")
 
-    print(f"wrote {README_PATH}")
+    print(f"wrote {args.output}")
 
 
 if __name__ == "__main__":
